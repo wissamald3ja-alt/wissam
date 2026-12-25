@@ -1,0 +1,315 @@
+import 'dart:ui' show Color;
+
+import '../../models/models.dart';
+
+const ajloun = Governorate(
+  id: 'ajloun',
+  region: Region.north,
+  tone: Color(0xFF2F6B4A),
+  name: LocalText(ar: 'عجلون', en: 'Ajloun'),
+  tagline: LocalText(
+    ar: 'غابات السنديان وقلعة من عهد صلاح الدين',
+    en: 'Oak woods and a Saladin-era castle',
+  ),
+  about: LocalText(
+    ar: 'جبال خضراء شمال غرب عمّان، فيها أحراج السنديان والينابيع وبلدات زراعية صغيرة. ومن تحت القلعة وتل مار إلياس تنحدر الأودية غربًا إلى غور الأردن.',
+    en: 'Green hill country north-west of Amman, with oak woods, springs and small farming towns. The wadis below the castle and Mar Elias run west to the Jordan Valley.',
+  ),
+  bestSeason: LocalText(ar: 'من آذار إلى أيار', en: 'March to May'),
+  kmFromAmman: 70,
+  places: [
+    Place(
+      id: 'ajloun-cable-car',
+      category: PlaceCategory.tourist,
+      name: LocalText(ar: 'تلفريك عجلون', en: 'Ajloun Cable Car'),
+      summary: LocalText(
+        ar: 'عربات معلقة فوق تلال البلوط إلى قلعة عجلون',
+        en: 'Cabins over the oak hills to Ajloun Castle',
+      ),
+      about: LocalText(
+        ar: 'منذ حزيران 2023 تسير عربات مغلقة بين غابات اشتفينا ومحطة بجوار قلعة عجلون، مسافة 2.5 كم فوق سفوح يكسوها البلوط. تتسع كل عربة لثمانية ركاب، وتستغرق الرحلة نحو 10 دقائق في كل اتجاه، والقلعة ظاهرة على تلتها.',
+        en: 'Since June 2023 closed cabins for eight people have crossed 2.5 km of oak-covered slopes between the Ishtafina forest and a station beside Ajloun Castle. The ride takes about 10 minutes each way, with the castle in view on its hilltop.',
+      ),
+      tip: LocalText(
+        ar: 'يتوقف التلفريك عند اشتداد الرياح ويُغلق للصيانة، أحيانًا لأسابيع، فتأكد أنه يعمل قبل أن تقصده. اركب من اشتفينا وانزل عند القلعة.',
+        en: 'It stops in strong wind and closes for maintenance, sometimes for weeks, so check that it is running before you travel. Board at Ishtafina and ride to the castle.',
+      ),
+      season: LocalText(
+        ar: 'الربيع والخريف في الأيام الصافية',
+        en: 'Spring and autumn, on clear days',
+      ),
+      minHours: 1,
+      maxHours: 2.5,
+      lat: 32.3283,
+      lng: 35.7278,
+      approximate: true,
+    ),
+    Place(
+      id: 'orjan-village',
+      category: PlaceCategory.tourist,
+      name: LocalText(ar: 'عرجان', en: 'Orjan'),
+      summary: LocalText(
+        ar: 'بساتين تسقيها الينابيع وطواحين ماء قديمة',
+        en: 'Spring-fed orchards and old water mills',
+      ),
+      about: LocalText(
+        ar: 'تسقي الينابيع، ومنها عين التنور، بساتين التين والرمان والزيتون، وكانت في الماضي تدير الطواحين على مجرى الماء. والبلدة على بعد نحو 12 كم شمال مدينة عجلون، عند بداية وادي الريان.',
+        en: 'Springs such as Ain al-Tannour water the fig, pomegranate and olive orchards, and once turned the mills along the stream. The village is about 12 km north of Ajloun town, at the head of Wadi al-Rayyan.',
+      ),
+      tip: LocalText(
+        ar: '«مسار قرية عرجان» مسير برفقة دليل ينطلق من محمية غابات عجلون، طوله قرابة 12 كم ويستغرق نحو ست ساعات، وتتخلله وجبة من طعام أهل البلدة. احجزه من المحمية.',
+        en: 'The guided Orjan Village Trail from Ajloun Forest Reserve is around 12 km long, takes about six hours and includes a traditional meal. Book it through the reserve.',
+      ),
+      season: LocalText(ar: 'من نيسان إلى حزيران', en: 'April to June'),
+      minHours: 2,
+      maxHours: 6,
+      lat: 32.396,
+      lng: 35.7325,
+      approximate: true,
+    ),
+    Place(
+      id: 'ajloun-adventure-village',
+      category: PlaceCategory.entertainment,
+      name: LocalText(
+        ar: 'قرية المغامرات وزيب لاين عجلون',
+        en: 'Ajloun Adventure Village and Zip Line',
+      ),
+      summary: LocalText(
+        ar: 'زيب لاين وتسلق بجوار محمية الغابات',
+        en: 'Zip lines and climbing beside the forest reserve',
+      ),
+      about: LocalText(
+        ar: 'يمتد الزيب لاين الرئيس 330 مترًا فوق غابة البلوط، وهناك خطوط أقصر وألعاب حبال وأرجوحة عملاقة ارتفاعها 23 مترًا وجدار ارتفاعه 17 مترًا للتسلق والنزول بالحبال. والموقع تابع لأكاديمية الجمعية الملكية لحماية الطبيعة، وهي مبنى حجري في محجر قديم تصل إليه عبر جسر طوله 30 مترًا.',
+        en: 'The main zip line runs 330 m over oak forest. There are shorter ones too, plus rope courses, a giant swing 23 m high and a 17 m wall for climbing and abseiling. The site belongs to the academy of the Royal Society for the Conservation of Nature, a stone building in an old quarry that you reach over a 30 m bridge.',
+      ),
+      tip: LocalText(
+        ar: 'احجز مسبقًا واسأل عن شروط العمر والطول والوزن، والبس حذاءً مغلقًا. وقد تتوقف الأنشطة بحسب حالة الطقس.',
+        en: 'Book ahead, and ask about the age, height and weight limits. Wear closed shoes. What runs on the day depends on the weather.',
+      ),
+      season: LocalText(ar: 'من نيسان إلى تشرين الأول', en: 'April to October'),
+      minHours: 1,
+      maxHours: 3,
+      lat: 32.377,
+      lng: 35.7652,
+    ),
+    Place(
+      id: 'ajloun-forest-reserve',
+      category: PlaceCategory.nature,
+      name: LocalText(ar: 'محمية غابات عجلون', en: 'Ajloun Forest Reserve'),
+      summary: LocalText(
+        ar: 'تلال من السنديان الدائم الخضرة ومسارات مشي معلّمة',
+        en: 'Evergreen oak hills with marked walking trails',
+      ),
+      about: LocalText(
+        ar: 'كان الأيل الأسمر قد انقرض من هذه الجبال، ثم أُعيد إليها في المحمية. والغابة هنا من السنديان الدائم الخضرة مع البطم والخروب والقيقب، ومساحتها 13 كيلومترًا مربعًا، وتديرها الجمعية الملكية لحماية الطبيعة. أقصر المسارات دائري طوله كيلومتران، وأطولها مسير يوم كامل إلى قلعة عجلون، ويمكنك المبيت في كوخ. وأدرجت اليونسكو المحمية ضمن محميات المحيط الحيوي سنة 2025.',
+        en: "Roe deer had died out in these hills until they were brought back to the reserve. The forest is evergreen oak with terebinth, carob and strawberry tree, 13 square kilometres in all, and the Royal Society for the Conservation of Nature runs it. The shortest trail is a 2 km loop and the longest a full day's walk to Ajloun Castle. You can stay the night in a cabin. The forest became a UNESCO biosphere reserve in 2025.",
+      ),
+      tip: LocalText(
+        ar: 'المسارات برفقة دليل، فاحجزها مسبقًا من المحمية. والمجموعة التي يقل عددها عن أربعة تدفع كلفة أربعة أشخاص.',
+        en: 'Trails go with a guide, so book ahead through the reserve. A group of fewer than four pays the price for four.',
+      ),
+      season: LocalText(ar: 'نيسان وأيار', en: 'April and May'),
+      minHours: 2,
+      maxHours: 6,
+      lat: 32.3811,
+      lng: 35.7647,
+      hasPhoto: true,
+    ),
+    Place(
+      id: 'rajeb-waterfalls',
+      category: PlaceCategory.nature,
+      name: LocalText(ar: 'شلالات راجب', en: 'Rajeb Waterfalls'),
+      summary: LocalText(
+        ar: 'مجرى ماء وجلسات في وادي راجب',
+        en: 'Stream and picnic spots in Wadi Rajeb',
+      ),
+      about: LocalText(
+        ar: 'تقصد العائلات وادي راجب، جنوب غرب عنجرة، للشواء والخوض في البرك بين الصخور. وعلى جانبي المجرى متنزهات صغيرة تزدحم في الأعياد وعطل نهاية الأسبوع في الربيع.',
+        en: 'Families come to Wadi Rajeb, south-west of Anjara, to barbecue and paddle in the pools between the rocks. The small parks along the stream get crowded on holidays and spring weekends.',
+      ),
+      season: LocalText(ar: 'من آذار إلى حزيران', en: 'March to June'),
+      minHours: 2,
+      maxHours: 4,
+      lat: 32.2423,
+      lng: 35.6978,
+      approximate: true,
+    ),
+    Place(
+      id: 'wadi-al-rayyan',
+      category: PlaceCategory.nature,
+      name: LocalText(ar: 'وادي الريان', en: 'Wadi al-Rayyan'),
+      summary: LocalText(
+        ar: 'وادٍ حرجي بارد المياه فيه شلال الرشراش',
+        en: 'Wooded canyon with cold water and Rashrash waterfall',
+      ),
+      about: LocalText(
+        ar: 'قلّما تجد في الأردن واديًا تجري فيه مياه باردة وسط الأحراج. يبدأ وادي الريان، واسمه القديم وادي اليابس، من ينابيع عرجان وينحدر غربًا إلى غور الأردن، ويهبط ماؤه في الطريق عند شلال الرشراش. ويأتيه هواة نزول الأودية بالحبال مع أدلاء.',
+        en: 'Cold water running through woods is a rare thing in a Jordanian wadi. This one starts from the springs around Orjan and heads west to the Jordan Valley, and on the way it drops at Rashrash waterfall. Adventure guides bring people here for canyoning. The old name is Wadi al-Yabis.',
+      ),
+      tip: LocalText(
+        ar: 'اذهب مع دليل ولا تدخل الوادي بعد المطر. والطريق إلى الشلال من بلدة حلاوة وعر وغير معبد.',
+        en: 'Go with a guide and stay out of the wadi after rain. The track to the waterfall from Halawa village is unpaved and hard going.',
+      ),
+      season: LocalText(
+        ar: 'من أيار إلى تشرين الأول في طقس جاف',
+        en: 'May to October, in dry weather',
+      ),
+      minHours: 3,
+      maxHours: 6,
+      lat: 32.3944,
+      lng: 35.6225,
+    ),
+    Place(
+      id: 'ajloun-castle',
+      category: PlaceCategory.antiquities,
+      name: LocalText(ar: 'قلعة عجلون (قلعة الربض)', en: 'Ajloun Castle (Qalat al-Rabad)'),
+      summary: LocalText(
+        ar: 'قلعة أيوبية على تلة تشرف على ثلاثة أودية',
+        en: 'Hilltop Ayyubid castle guarding three wadis',
+      ),
+      about: LocalText(
+        ar: 'من هذه التلة تنحدر ثلاثة أودية إلى غور الأردن، ولحراستها بنى عز الدين أسامة، أحد قادة صلاح الدين، القلعة سنة 1184. أُضيف إليها برج وبوابة في سنتي 1214 و1215. ثم خربها المغول سنة 1260 فرممها السلطان الظاهر بيبرس، وضربها بعد ذلك زلزالا 1837 و1927. في داخلها أدراج وقاعات حجرية ومتحف صغير، ومن أعلاها ترى غور الأردن حين يصفو الجو.',
+        en: "Three wadis lead down to the Jordan Valley from this hill, and in 1184 Izz al-Din Usama, one of Saladin's commanders, built a castle on top to guard them. A gate and a tower were added in 1214 and 1215. The Mongols damaged it in 1260 and Sultan Baybars had it repaired. Earthquakes followed in 1837 and 1927. Inside are stairways, stone halls and a small museum, and from the top level you can see as far as the Jordan Valley in clear weather.",
+      ),
+      season: LocalText(ar: 'من آذار إلى أيار، وفي الخريف', en: 'March to May, and autumn'),
+      minHours: 1,
+      maxHours: 2,
+      lat: 32.3252,
+      lng: 35.7273,
+      hasPhoto: true,
+    ),
+    Place(
+      id: 'tell-mar-elias',
+      category: PlaceCategory.antiquities,
+      name: LocalText(ar: 'تل مار إلياس', en: 'Tell Mar Elias'),
+      summary: LocalText(
+        ar: 'كنيستان بيزنطيتان وفسيفساء على تل النبي إلياس',
+        en: "Byzantine churches and mosaics on Elijah's hill",
+      ),
+      about: LocalText(
+        ar: 'ما زال المسيحيون يحجون إلى هذا التل، وتربطه الروايات بالنبي إلياس وبلدته لستب على الجانب الآخر من الوادي. فيه كنيستان بيزنطيتان، والعليا منهما من أكبر الكنائس البيزنطية في الأردن، وفي أرضياتها فسيفساء عليها كروم وأزهار وأشكال هندسية. ويذكر نقش يوناني في الفسيفساء اسم الكاهن سابا، ويؤرخ الكنيسة العليا بسنة 622 أو بعدها بقليل.',
+        en: 'Christians still come on pilgrimage to this hill, which tradition links to the prophet Elijah and his home town of Listib across the valley. There are two Byzantine churches on it. The upper one is among the largest of its period in Jordan, with floor mosaics of vines, flowers and geometric patterns. A Greek inscription in the mosaic names the priest Saba and dates the church to 622 or shortly after.',
+      ),
+      tip: LocalText(
+        ar: 'امشِ حول أرضيات الفسيفساء لا فوقها.',
+        en: 'Walk around the mosaics, never across them.',
+      ),
+      season: LocalText(ar: 'من آذار إلى أيار', en: 'March to May'),
+      minHours: 1,
+      maxHours: 1.5,
+      lat: 32.3622,
+      lng: 35.7222,
+      hasPhoto: true,
+    ),
+    Place(
+      id: 'listib-mosque',
+      category: PlaceCategory.antiquities,
+      name: LocalText(ar: 'مسجد لستب', en: 'Listib Mosque'),
+      summary: LocalText(
+        ar: 'مسجد حجري صغير بقبتين قرب مار إلياس',
+        en: 'Small domed stone mosque near Mar Elias',
+      ),
+      about: LocalText(
+        ar: 'يعرف أهل المنطقة هذا المسجد الصغير أيضًا بمقام النبي إلياس. وهو من الحجر الكلسي، تعلوه قبتان منخفضتان وتنفتح أروقته المعقودة على السفح، ويُنسب عادة إلى العصر الأموي. وقد رممته لجنة ملكية.',
+        en: 'Local people also know this small limestone mosque as a shrine of the prophet Elijah. It has two low domes and arched bays open to the hillside, and is usually dated to the Umayyad period. A royal committee restored it.',
+      ),
+      tip: LocalText(
+        ar: 'يبعد أقل من كيلومتر عن تل مار إلياس. وقد تجده مغلقًا، لكن رؤيته من الخارج ممكنة.',
+        en: 'Tell Mar Elias is less than 1 km away. The mosque may be locked, but you can see it well from outside.',
+      ),
+      season: LocalText(ar: 'من آذار إلى أيار', en: 'March to May'),
+      minHours: 0.5,
+      maxHours: 1,
+      lat: 32.3649,
+      lng: 35.7188,
+    ),
+    Place(
+      id: 'kufranja-dam',
+      category: PlaceCategory.dams,
+      name: LocalText(ar: 'سد كفرنجة', en: 'Kufranja Dam'),
+      summary: LocalText(
+        ar: 'بحيرة خضراء بين تلال جافة أسفل كفرنجة',
+        en: 'Green reservoir among dry hills below Kufranja',
+      ),
+      about: LocalText(
+        ar: 'التلال المحيطة بالبحيرة صخرية شبه جرداء، مع أن غابات قلعة عجلون قريبة منها في أعلى الطريق. اكتمل السد سنة 2016 ويتسع لنحو 7.8 مليون متر مكعب.',
+        en: 'The hills around the lake are rocky and almost bare, though the forests of Ajloun Castle are only a short drive uphill. The dam was finished in 2016 and can store about 7.8 million cubic metres.',
+      ),
+      tip: LocalText(
+        ar: 'شاهده من الطريق المشرف عليه، وابتعد عن الضفاف فهي منحدرة رخوة.',
+        en: 'Look at it from the road above. The banks are steep and loose, so keep back from them.',
+      ),
+      season: LocalText(ar: 'من شباط إلى أيار', en: 'February to May'),
+      minHours: 0.5,
+      maxHours: 1,
+      lat: 32.2677,
+      lng: 35.6431,
+      hasPhoto: true,
+    ),
+    Place(
+      id: 'great-ajloun-mosque',
+      category: PlaceCategory.culture,
+      name: LocalText(ar: 'مسجد عجلون الكبير', en: 'Great Ajloun Mosque'),
+      summary: LocalText(
+        ar: 'مسجد من سنة 1247 بمئذنة مملوكية عالية',
+        en: 'Mosque of 1247 with a tall Mamluk minaret',
+      ),
+      about: LocalText(
+        ar: 'أمر السلطان المملوكي الظاهر بيبرس ببناء المئذنة الحجرية سنة 1263، أما المسجد نفسه فأقدم منها بقليل، إذ أسسه السلطان الأيوبي الصالح أيوب سنة 1247. وما زال بيت الصلاة القديم قائمًا على أقواس مدببة ودعائم ضخمة. وقد رُمم المبنى بعد سيل ضربه سنة 1328.',
+        en: 'Baybars, the Mamluk sultan, ordered the stone minaret in 1263. The mosque is a little older. The Ayyubid sultan al-Salih Ayyub founded it in 1247, and pointed arches on heavy pillars still hold up the old prayer hall. The building was repaired after a flood in 1328.',
+      ),
+      season: LocalText(ar: 'طوال العام', en: 'All year'),
+      minHours: 0.5,
+      maxHours: 1,
+      lat: 32.3322,
+      lng: 35.7511,
+    ),
+    Place(
+      id: 'our-lady-of-the-mountain-anjara',
+      category: PlaceCategory.culture,
+      name: LocalText(ar: 'مزار سيدة الجبل في عنجرة', en: 'Our Lady of the Mountain, Anjara'),
+      summary: LocalText(
+        ar: 'كنيسة ومزار كاثوليكي عند مغارة في عنجرة',
+        en: 'Catholic shrine and church at a cave in Anjara',
+      ),
+      about: LocalText(
+        ar: 'يُروى أن السيد المسيح وأمه مريم وتلاميذه استراحوا في مغارة بعنجرة وهم في الطريق بين الجليل والقدس. والمزار القائم في عنجرة واحد من خمسة مواقع حج اختيرت في الأردن سنة 2000، ويقام فيه حج سنوي في حزيران. أما الكنيسة فجدرانها من الداخل مزينة بالرسوم.',
+        en: 'Jesus, Mary and the disciples are said to have rested in a cave at Anjara on the way between Galilee and Jerusalem. The shrine there was one of five pilgrimage sites named in Jordan for the year 2000, and a pilgrimage is held every June. The church is brightly painted inside.',
+      ),
+      season: LocalText(
+        ar: 'طوال العام، والحج في حزيران',
+        en: 'All year, with a pilgrimage in June',
+      ),
+      minHours: 0.5,
+      maxHours: 1,
+      lat: 32.3061,
+      lng: 35.7505,
+    ),
+    Place(
+      id: 'orjan-soap-and-biscuit-houses',
+      category: PlaceCategory.culture,
+      name: LocalText(
+        ar: 'بيت الصابون وبيت البسكويت في عرجان',
+        en: 'Soap House and Biscuit House, Orjan',
+      ),
+      summary: LocalText(
+        ar: 'مشاغل تصنع فيها نساء القرى الصابون والبسكويت',
+        en: 'Workshops where village women make soap and biscuits',
+      ),
+      about: LocalText(
+        ar: 'تصنع نساء من عرجان وجارتها راسون صابون زيت الزيتون يدويًا في أحد البيتين، ويخبزن البسكويت والوجبات الخفيفة في الآخر، وفيه مقهى. وقد أنشأت الجمعية الملكية لحماية الطبيعة المشغلين ليكونا مصدر دخل للقرى المجاورة لمحميتها. والموقع المحدد على الخريطة هو بيت البسكويت.',
+        en: 'Women from Orjan and neighbouring Rasoun make olive oil soap by hand in one house and bake biscuits and snacks in the other, which also has a café. The Royal Society for the Conservation of Nature set up the two workshops to bring income to the villages beside its reserve. The pin marks the Biscuit House.',
+      ),
+      tip: LocalText(
+        ar: 'رتب الزيارة عن طريق محمية غابات عجلون، واسأل أي المشغلين يعمل في ذلك اليوم.',
+        en: 'Arrange the visit through Ajloun Forest Reserve, and ask which workshops are running that day.',
+      ),
+      season: LocalText(ar: 'من آذار إلى حزيران، وفي الخريف', en: 'March to June, and autumn'),
+      minHours: 0.5,
+      maxHours: 1,
+      lat: 32.4059,
+      lng: 35.7414,
+      approximate: true,
+    ),
+  ],
+);

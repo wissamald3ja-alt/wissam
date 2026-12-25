@@ -1,0 +1,38 @@
+name: masar_jordan
+description: Arabic and English guide to the twelve governorates of Jordan.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
+
+dependencies:
+  cupertino_ui: ^1.1.0
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+  material_ui: ^1.14.0
+  shared_preferences: ^2.5.0
+  url_launcher: ^6.3.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  generate: true
+
+  assets:
+    - assets/photos/
+    - assets/photos/places/
+    - assets/fonts/OFL.txt
+
+  fonts:
+    - family: Readex Pro
+      fonts:
+        - asset: assets/fonts/ReadexPro.ttf

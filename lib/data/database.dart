@@ -1,12 +1,15 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../models/models.dart';
+import 'governorates.dart';
+import 'place_ids.dart';
 import 'supabase_config.dart';
 
 /// Rows of the Supabase tables, by table name.
 typedef DatabaseRows = Map<String, dynamic>;
 
 const _governorateTable = 'governorates';
+const _placeTable = 'places';
 const _medicalTable = 'medical_centers';
 const _carRentalTable = 'car_rentals';
 
@@ -26,7 +29,26 @@ const _governorateIds = {
   12: 'aqaba',
 };
 
-/// The tables have no English descriptions, so these stand in for them.
+/// By category_id.
+const _categories = {
+  1: PlaceCategory.tourist,
+  2: PlaceCategory.entertainment,
+  11: PlaceCategory.nature,
+  12: PlaceCategory.antiquities,
+  13: PlaceCategory.dams,
+  14: PlaceCategory.culture,
+};
+
+/// The tables have no English descriptions, so these and [_medicalTypes] stand in for them.
+const _sightTypes = {
+  PlaceCategory.tourist: 'Tourist site',
+  PlaceCategory.entertainment: 'Leisure',
+  PlaceCategory.nature: 'Nature site',
+  PlaceCategory.antiquities: 'Historic site',
+  PlaceCategory.dams: 'Dam',
+  PlaceCategory.culture: 'Culture and heritage',
+};
+
 const _medicalTypes = {
   'hospital': LocalText(ar: 'مستشفى', en: 'Hospital'),
   'clinic': LocalText(ar: 'عيادة', en: 'Clinic'),
@@ -40,18 +62,24 @@ Future<DatabaseRows> fetchRows() async {
   }
   await Supabase.initialize(url: supabaseUrl, publishableKey: supabasePublishableKey);
   final client = Supabase.instance.client;
-  final (governorates, medical, carRentals) = await (
+  final (governorates, places, medical, carRentals) = await (
     client.from(_governorateTable).select().order('governorate_id'),
+    client.from(_placeTable).select().eq('is_active', true).order('place_id'),
     client.from(_medicalTable).select().order('medical_center_id'),
     client.from(_carRentalTable).select().order('car_rental_id'),
   ).wait;
-  return {_governorateTable: governorates, _medicalTable: medical, _carRentalTable: carRentals};
+  return {
+    _governorateTable: governorates,
+    _placeTable: places,
+    _medicalTable: medical,
+    _carRentalTable: carRentals,
+  };
 }
 
-/// Replaces the name, position and services of a bundled governorate with the ones in [rows].
+/// Replaces the name, position and places of a bundled governorate with the ones in [rows].
 ///
-/// Bundled car rental offices stay where there are no rows, and bundled hospitals stay where the
-/// rows have no hospital.
+/// Bundled sights stay if they are not in [placeIds]. Bundled car rental offices stay where there
+/// are no rows, and bundled hospitals stay where the rows have no hospital.
 Governorate withRows(Governorate bundled, DatabaseRows rows) {
   List<Map<String, dynamic>> rowsOf(String table) => [
     // A download from an older version of the app may lack a table.
@@ -64,8 +92,7 @@ Governorate withRows(Governorate bundled, DatabaseRows rows) {
   final hospitals = medical.where(_isHospital).toList();
   return governorate.copyWith(
     places: [
-      for (final place in governorate.places)
-        if (!place.category.isService) place,
+      ..._sights(governorate, rowsOf(_placeTable), hasRows: rows[_placeTable]?.isNotEmpty ?? false),
       if (hospitals.isEmpty) ...governorate.placesIn(PlaceCategory.medical),
       for (final row in [...hospitals, ...medical.where((row) => !_isHospital(row))])
         _medicalCentre(row, governorate),
@@ -75,13 +102,74 @@ Governorate withRows(Governorate bundled, DatabaseRows rows) {
   );
 }
 
+/// Bundled sights keep their order. The other rows come after them.
+List<Place> _sights(
+  Governorate governorate,
+  List<Map<String, dynamic>> rows, {
+  required bool hasRows,
+}) {
+  final rowsById = {for (final row in rows) _sightId(row): row};
+  final bundled = governorate.places.where((place) => !place.category.isService);
+  final bundledIds = {for (final place in bundled) place.id};
+  return [
+    for (final place in bundled)
+      if (rowsById[place.id] case final row?)
+        _sight(row, governorate)
+      else if (!hasRows || !placeIds.containsValue(place.id))
+        place,
+    for (final MapEntry(key: id, value: row) in rowsById.entries)
+      if (!bundledIds.contains(id)) _sight(row, governorate),
+  ];
+}
+
+String _sightId(Map<String, dynamic> row) =>
+    placeIds[row['place_id']] ?? 'place-${row['place_id']}';
+
+/// Takes what the row lacks from the bundled place, if there is one.
+Place _sight(Map<String, dynamic> row, Governorate governorate) {
+  final id = _sightId(row);
+  final bundled = bundledPlaces.find(id)?.$1;
+  final name = row['name_ar'] as String;
+  final description = _text(row['description_ar']);
+  final address = _text(row['address_ar']);
+  final category = _categories[row['category_id']] ?? bundled?.category ?? PlaceCategory.tourist;
+  return Place.loaded(
+    id: id,
+    category: category,
+    name: LocalText(ar: name, en: _text(row['name_en']) ?? bundled?.name.en ?? name),
+    summary:
+        bundled?.summary ??
+        LocalText(
+          ar: description ?? address ?? governorate.name.ar,
+          en: '${_sightTypes[category]} in ${governorate.name.en}',
+        ),
+    about: LocalText(
+      ar: description ?? bundled?.about.ar ?? '',
+      en: _text(row['description_en']) ?? bundled?.about.en ?? '',
+    ),
+    tip: bundled?.tip,
+    season: bundled?.season,
+    minHours: bundled?.minHours,
+    maxHours: bundled?.maxHours,
+    address: address,
+    hours: _hours(row),
+    phones: _phones(row),
+    // The bundled coordinates were checked. Those in the table can be a kilometre off.
+    lat: bundled?.lat ?? _number(row['latitude']) ?? governorate.lat,
+    lng: bundled?.lng ?? _number(row['longitude']) ?? governorate.lng,
+    approximate: bundled?.approximate ?? true,
+    findByName: bundled == null,
+    hasPhoto: bundled?.hasPhoto ?? false,
+  );
+}
+
 Governorate _governorate(Governorate bundled, Map<String, dynamic>? row) => bundled.copyWith(
   name: LocalText(
     ar: _text(row?['name_ar']) ?? bundled.name.ar,
     en: _text(row?['name_en']) ?? bundled.name.en,
   ),
-  lat: (row?['center_lat'] as num?)?.toDouble(),
-  lng: (row?['center_lng'] as num?)?.toDouble(),
+  lat: _number(row?['center_lat']),
+  lng: _number(row?['center_lng']),
 );
 
 bool _isHospital(Map<String, dynamic> row) =>
@@ -112,7 +200,6 @@ Place _service(
 }) {
   final name = row['name_ar'] as String;
   final address = _text(row['address_ar']);
-  final hours = _text(row['opening_hours']);
   return Place.service(
     id: id,
     category: category,
@@ -123,21 +210,29 @@ Place _service(
     ),
     about: LocalText(ar: _text(row['description_ar']) ?? '', en: ''),
     address: address,
-    hours: row['is_open_24_hours'] == true
-        ? const LocalText(ar: '24 ساعة', en: 'Open 24 hours')
-        : hours == null
-        ? null
-        : LocalText(ar: hours, en: hours),
-    phones: [
-      for (final column in ['phone_number', 'secondary_phone'])
-        if (_text(row[column]) case final phone?) _localPhone(phone),
-    ],
-    lat: (row['latitude'] as num?)?.toDouble() ?? governorate.lat,
-    lng: (row['longitude'] as num?)?.toDouble() ?? governorate.lng,
+    hours: _hours(row),
+    phones: _phones(row),
+    lat: _number(row['latitude']) ?? governorate.lat,
+    lng: _number(row['longitude']) ?? governorate.lng,
     // The coordinates were not surveyed. Some are more than a kilometre off.
     approximate: true,
   );
 }
+
+LocalText? _hours(Map<String, dynamic> row) {
+  final hours = _text(row['opening_hours']);
+  if (row['is_open_24_hours'] == true || hours == '24 ساعة') {
+    return const LocalText(ar: '24 ساعة', en: 'Open 24 hours');
+  }
+  return hours == null ? null : LocalText(ar: hours, en: hours);
+}
+
+List<String> _phones(Map<String, dynamic> row) => [
+  for (final column in ['phone_number', 'secondary_phone'])
+    if (_text(row[column]) case final phone?) _localPhone(phone),
+];
+
+double? _number(Object? value) => (value as num?)?.toDouble();
 
 String? _text(Object? value) {
   final text = (value as String?)?.trim() ?? '';

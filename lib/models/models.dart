@@ -101,7 +101,8 @@ class Place {
     this.hasPhoto = false,
   }) : address = null,
        hours = null,
-       phones = const [];
+       phones = const [],
+       findByName = false;
 
   /// A hospital or a car rental office. These have no season or visit length.
   const Place.service({
@@ -120,25 +121,47 @@ class Place {
   }) : season = null,
        minHours = null,
        maxHours = null,
+       findByName = approximate,
        hasPhoto = false;
+
+  /// A sight from the database. It has a season and visit length only if it is bundled too.
+  const Place.loaded({
+    required this.id,
+    required this.category,
+    required this.name,
+    required this.summary,
+    required this.about,
+    this.tip,
+    this.season,
+    this.minHours,
+    this.maxHours,
+    this.address,
+    this.hours,
+    this.phones = const [],
+    required this.lat,
+    required this.lng,
+    required this.approximate,
+    required this.findByName,
+    required this.hasPhoto,
+  });
 
   final String id;
   final PlaceCategory category;
   final LocalText name;
   final LocalText summary;
 
-  /// Empty for services that have no description in the language.
+  /// Empty if the database has no description in the language.
   final LocalText about;
   final LocalText? tip;
 
-  /// Best months or time of day. Null for services.
+  /// Best months or time of day. Null if not known.
   final LocalText? season;
 
-  /// Null for services.
+  /// Null if not known.
   final double? minHours;
   final double? maxHours;
 
-  /// In Arabic. Only for services, like [hours] and [phones].
+  /// In Arabic. Only for services and places from the database, like [hours] and [phones].
   final String? address;
 
   final LocalText? hours;
@@ -151,6 +174,9 @@ class Place {
 
   /// The coordinates are for the area, not the exact spot.
   final bool approximate;
+
+  /// The coordinates may be far off, so the maps button searches for the name.
+  final bool findByName;
 
   final bool hasPhoto;
 

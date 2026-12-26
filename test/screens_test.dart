@@ -21,8 +21,8 @@ import 'package:masar_jordan/widgets/place_row.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'fake_geolocator.dart';
 import 'database_rows.dart';
+import 'fake_geolocator.dart';
 
 const _phone = Size(390, 844);
 const _smallPhone = Size(320, 568);
@@ -379,6 +379,22 @@ void main() {
     expect(find.text(pharmacy.name.ar), findsOneWidget);
     expect(find.text('Open 24 hours'), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('place that is only in the database', (tester) async {
+    final opened = _mockLauncher(tester);
+    final catalog = CatalogController(
+      fetch: () async => const {...databaseRows, 'places': placeRows},
+    );
+    await _open(tester, language: 'ar', catalog: catalog);
+    await catalog.load();
+    final (mosque, zarqa) = catalog.findPlace('place-64')!;
+    await _push(tester, PlaceScreen(place: mosque, governorate: zarqa));
+    expect(find.text('أفضل وقت'), findsNothing);
+    expect(find.text('أوقات الدوام'), findsOneWidget);
+    await tester.tap(find.text('افتح في الخرائط'));
+    await tester.pumpAndSettle();
+    expect(opened.single.queryParameters['query'], startsWith(mosque.name.ar));
   });
 
   testWidgets('governorate without a listed office offers a map search', (tester) async {

@@ -210,7 +210,7 @@ class _MapButton extends StatelessWidget {
   final Place place;
   final Governorate governorate;
 
-  Uri _link(MapApp app) => place.category.isService && place.approximate
+  Uri _link(MapApp app) => place.findByName
       ? mapSearchLink(app, '${place.name.ar}، ${governorate.name.ar}، الأردن')
       : mapLink(app, place.lat, place.lng);
 

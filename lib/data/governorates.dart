@@ -45,7 +45,12 @@ class PlaceIndex {
     for (final entry in _byId.values)
       (
         entry: entry,
-        names: _normalised(entry.$1.name),
+        names: [
+          ..._normalised(entry.$1.name),
+          // The database may use another name for a bundled place.
+          if (bundledPlaces.find(entry.$1.id) case (final bundled, _)?)
+            ..._normalised(bundled.name),
+        ],
         other: [..._normalised(entry.$1.summary), ..._normalised(entry.$2.name)],
       ),
   ];

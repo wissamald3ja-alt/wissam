@@ -2,8 +2,9 @@ import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:masar_jordan/data/catalog_controller.dart';
-import 'package:masar_jordan/data/governorates.dart';
 import 'package:masar_jordan/data/database.dart';
+import 'package:masar_jordan/data/governorates.dart';
+import 'package:masar_jordan/data/place_ids.dart';
 import 'package:masar_jordan/models/models.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -75,6 +76,67 @@ void main() {
       ];
       expect(sights(loaded(governorate.id)), sights(governorate), reason: governorate.id);
     }
+  });
+
+  group('places', () {
+    List<Place> sights(String id) => withRows(
+      governorates.firstWhere((governorate) => governorate.id == id),
+      const {...databaseRows, 'places': placeRows},
+    ).places.where((place) => !place.category.isService).toList();
+
+    test('ids match bundled places', () {
+      expect(placeIds.values.toSet(), hasLength(placeIds.length));
+      for (final MapEntry(key: id, value: place) in placeIds.entries) {
+        expect(bundledPlaces.find(place), isNotNull, reason: '$id');
+      }
+    });
+
+    test('rows keep what only the app has', () {
+      final castle = sights('aqaba').singleWhere((place) => place.id == 'aqaba-castle');
+      final bundled = bundledPlaces.find('aqaba-castle')!.$1;
+      expect(castle.about.ar, 'قلعة تاريخية شُيدت في العصر المملوكي.');
+      expect(castle.about.en, bundled.about.en);
+      expect(castle.name.en, bundled.name.en);
+      expect(castle.photo, bundled.photo);
+      expect(castle.season, same(bundled.season));
+      expect((castle.lat, castle.lng), (bundled.lat, bundled.lng));
+      expect(castle.findByName, isFalse);
+    });
+
+    test('rows add places', () {
+      final mosque = sights('zarqa').last;
+      expect(mosque.id, 'place-64');
+      expect(mosque.summary.en, 'Tourist site in Zarqa');
+      expect(mosque.hours!.en, 'Open 24 hours');
+      expect(mosque.season, isNull);
+      expect(mosque.photo, isNull);
+      expect(mosque.findByName, isTrue);
+    });
+
+    test('rows move places to another governorate', () {
+      bool isDam(Place place) => place.id == 'mujib-dam';
+      expect(sights('karak').where(isDam), hasLength(1));
+      expect(sights('madaba').where(isDam), isEmpty);
+    });
+
+    test('bundled places without their row are gone', () {
+      final ids = [for (final place in sights('jerash')) place.id];
+      expect(ids, isNot(contains('dibeen-forest-reserve')));
+      expect(ids, contains('souf'));
+    });
+
+    test('search finds the bundled name', () async {
+      SharedPreferences.setMockInitialValues({});
+      final catalog = CatalogController(
+        fetch: () async => {
+          'places': [
+            {'place_id': 15, 'governorate_id': 11, 'name_ar': 'مدينة البتراء الأثرية'},
+          ],
+        },
+      );
+      await catalog.load();
+      expect(catalog.searchPlaces('البتراء').first.$1.id, 'petra');
+    });
   });
 
   group('catalog', () {

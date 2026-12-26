@@ -57,6 +57,8 @@ class PlaceRow extends StatelessWidget {
         const SizedBox(height: 4),
         Text(
           place.summary.of(context),
+          maxLines: 3,
+          overflow: TextOverflow.ellipsis,
           style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
         ),
         if (note != null) ...[

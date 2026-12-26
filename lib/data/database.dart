@@ -39,7 +39,7 @@ const _categories = {
   14: PlaceCategory.culture,
 };
 
-/// The tables have no English descriptions, so these and [_medicalTypes] stand in for them.
+/// For rows without an English description, like [_medicalTypes].
 const _sightTypes = {
   PlaceCategory.tourist: 'Tourist site',
   PlaceCategory.entertainment: 'Leisure',
@@ -131,6 +131,7 @@ Place _sight(Map<String, dynamic> row, Governorate governorate) {
   final bundled = bundledPlaces.find(id)?.$1;
   final name = row['name_ar'] as String;
   final description = _text(row['description_ar']);
+  final descriptionEn = _text(row['description_en']);
   final address = _text(row['address_ar']);
   final category = _categories[row['category_id']] ?? bundled?.category ?? PlaceCategory.tourist;
   return Place.loaded(
@@ -141,11 +142,11 @@ Place _sight(Map<String, dynamic> row, Governorate governorate) {
         bundled?.summary ??
         LocalText(
           ar: description ?? address ?? governorate.name.ar,
-          en: '${_sightTypes[category]} in ${governorate.name.en}',
+          en: descriptionEn ?? '${_sightTypes[category]} in ${governorate.name.en}',
         ),
     about: LocalText(
       ar: description ?? bundled?.about.ar ?? '',
-      en: _text(row['description_en']) ?? bundled?.about.en ?? '',
+      en: descriptionEn ?? bundled?.about.en ?? '',
     ),
     tip: bundled?.tip,
     season: bundled?.season,

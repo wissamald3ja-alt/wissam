@@ -33,8 +33,8 @@ class PlaceScreen extends StatelessWidget {
     void toggleSaved() => settings.toggleSaved(place.id);
     final name = place.name.of(context);
     final governorateName = governorate.name.of(context);
-    final photo = place.photo;
-    final credit = photoCreditFor(photo);
+    // The credits are for the bundled photos.
+    final credit = place.photoUrl == null ? photoCreditFor(place.photo) : null;
     final about = place.about.of(context);
     final address = place.address;
     final hours = place.hours;
@@ -43,14 +43,14 @@ class PlaceScreen extends StatelessWidget {
       body: CustomScrollView(
         primary: true,
         slivers: [
-          if (photo != null)
+          if (place.showsPhoto)
             PhotoAppBar(
               color: governorate.tone,
               height: 330,
               title: name,
               photo: PhotoHero(
                 tag: 'place-${place.id}',
-                child: Photo(photo, tone: governorate.tone),
+                child: PlacePhoto(place, tone: governorate.tone),
               ),
               headline: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -91,11 +91,11 @@ class PlaceScreen extends StatelessWidget {
           SliverToBoxAdapter(
             child: PageWidth(
               child: Padding(
-                padding: EdgeInsets.fromLTRB(20, photo != null ? 24 : 12, 20, 32),
+                padding: EdgeInsets.fromLTRB(20, place.showsPhoto ? 24 : 12, 20, 32),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    if (photo == null) ...[
+                    if (!place.showsPhoto) ...[
                       Semantics(
                         container: true,
                         header: true,

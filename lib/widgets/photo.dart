@@ -27,6 +27,37 @@ class Photo extends StatelessWidget {
   );
 }
 
+/// The photo of a place from the database, or else the bundled one, or else the icon of its category.
+class PlacePhoto extends StatelessWidget {
+  const PlacePhoto(this.place, {super.key, required this.tone, this.decodeWidth});
+
+  final Place place;
+  final Color tone;
+  final int? decodeWidth;
+
+  @override
+  Widget build(BuildContext context) => ColoredBox(
+    color: tone,
+    child: switch (place.photoUrl) {
+      null => _bundled(),
+      final url => Image.network(
+        url,
+        fit: BoxFit.cover,
+        width: double.infinity,
+        height: double.infinity,
+        cacheWidth: decodeWidth,
+        excludeFromSemantics: true,
+        errorBuilder: (_, _, _) => _bundled(),
+      ),
+    },
+  );
+
+  Widget _bundled() => switch (place.photo) {
+    null => Center(child: Icon(place.category.icon, size: 32, color: Colors.white)),
+    final asset => Photo(asset, tone: tone, decodeWidth: decodeWidth),
+  };
+}
+
 class PhotoHero extends StatelessWidget {
   const PhotoHero({super.key, required this.tag, required this.child});
 
@@ -53,20 +84,10 @@ class PlaceThumbnail extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final photo = place.photo;
-    final radius = BorderRadius.circular(16);
-    if (photo == null) {
-      return DecoratedBox(
-        decoration: BoxDecoration(color: governorate.tone, borderRadius: radius),
-        child: Center(child: Icon(place.category.icon, size: 32, color: Colors.white)),
-      );
-    }
-    return PhotoHero(
-      tag: 'place-${place.id}',
-      child: ClipRRect(
-        borderRadius: radius,
-        child: Photo(photo, tone: governorate.tone, decodeWidth: 540),
-      ),
+    final thumbnail = ClipRRect(
+      borderRadius: BorderRadius.circular(16),
+      child: PlacePhoto(place, tone: governorate.tone, decodeWidth: 540),
     );
+    return place.showsPhoto ? PhotoHero(tag: 'place-${place.id}', child: thumbnail) : thumbnail;
   }
 }

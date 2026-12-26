@@ -109,8 +109,29 @@ void main() {
       expect(mosque.summary.en, 'Tourist site in Zarqa');
       expect(mosque.hours!.en, 'Open 24 hours');
       expect(mosque.season, isNull);
-      expect(mosque.photo, isNull);
+      expect(mosque.showsPhoto, isFalse);
       expect(mosque.findByName, isTrue);
+    });
+
+    test('rows bring photos', () {
+      final castle = sights('aqaba').singleWhere((place) => place.id == 'aqaba-castle');
+      expect(castle.photoUrl, 'https://example.com/16.jpg');
+      // Downloads from older versions of the app have no photos.
+      expect(sights('karak').singleWhere((place) => place.id == 'mujib-dam').photoUrl, isNull);
+    });
+
+    test('the primary photo comes first, then the display order', () {
+      String? photoOf(List<Map<String, dynamic>> photos) =>
+          withRows(governorates.firstWhere((governorate) => governorate.id == 'aqaba'), {
+            'places': [
+              {...placeRows.first, 'place_images': photos},
+            ],
+          }).places.singleWhere((place) => place.id == 'aqaba-castle').photoUrl;
+      const second = {'image_url': 'second', 'is_primary': false, 'display_order': 2};
+      const first = {'image_url': 'first', 'is_primary': false, 'display_order': 1};
+      const primary = {'image_url': 'primary', 'is_primary': true, 'display_order': 3};
+      expect(photoOf([second, first]), 'first');
+      expect(photoOf([second, first, primary]), 'primary');
     });
 
     test('rows move places to another governorate', () {

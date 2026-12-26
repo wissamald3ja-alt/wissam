@@ -576,7 +576,7 @@ abstract class AppLocalizations {
   /// No description provided for @photoCreditsNote.
   ///
   /// In en, this message translates to:
-  /// **'Photos come from Wikimedia Commons and were cropped and resized for this app.'**
+  /// **'The photos listed here come from Wikimedia Commons and were cropped and resized for this app.'**
   String get photoCreditsNote;
 
   /// No description provided for @mapCredit.

@@ -12,6 +12,7 @@ const _governorateTable = 'governorates';
 const _placeTable = 'places';
 const _medicalTable = 'medical_centers';
 const _carRentalTable = 'car_rentals';
+const _photoTable = 'place_images';
 
 /// App ids of the governorates, by governorate_id.
 const _governorateIds = {
@@ -64,7 +65,11 @@ Future<DatabaseRows> fetchRows() async {
   final client = Supabase.instance.client;
   final (governorates, places, medical, carRentals) = await (
     client.from(_governorateTable).select().order('governorate_id'),
-    client.from(_placeTable).select().eq('is_active', true).order('place_id'),
+    client
+        .from(_placeTable)
+        .select('*, $_photoTable(image_url, is_primary, display_order)')
+        .eq('is_active', true)
+        .order('place_id'),
     client.from(_medicalTable).select().order('medical_center_id'),
     client.from(_carRentalTable).select().order('car_rental_id'),
   ).wait;
@@ -161,7 +166,17 @@ Place _sight(Map<String, dynamic> row, Governorate governorate) {
     approximate: bundled?.approximate ?? true,
     findByName: bundled == null,
     hasPhoto: bundled?.hasPhoto ?? false,
+    photoUrl: _photoUrl(row),
   );
+}
+
+/// The primary photo, or else the first in display order.
+String? _photoUrl(Map<String, dynamic> row) {
+  int rank(Map<String, dynamic> photo) =>
+      photo['is_primary'] == true ? -1 : photo['display_order'] as int? ?? 0;
+  final photos = (row[_photoTable] as List? ?? const []).cast<Map<String, dynamic>>().toList()
+    ..sort((a, b) => rank(a).compareTo(rank(b)));
+  return _text(photos.firstOrNull?['image_url']);
 }
 
 Governorate _governorate(Governorate bundled, Map<String, dynamic>? row) => bundled.copyWith(

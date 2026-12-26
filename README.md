@@ -19,17 +19,19 @@ Run the tests with `flutter test`.
 
 Places are in `lib/data/governorates`, one file per governorate. After editing the `.arb` files in `lib/l10n`, run `flutter gen-l10n`.
 
-Governorate names and positions, places, hospitals and car rental offices come from the `governorates`, `places`, `medical_centers` and `car_rentals` tables in Supabase. The app keeps the last download for offline use. What is in `lib/data/governorates` shows until the first download.
+Governorate names and positions, places, hospitals and car rental offices come from the `governorates`, `places`, `medical_centers` and `car_rentals` tables in Supabase. The app keeps the last download for offline use, but not the photos. What is in `lib/data/governorates` shows until the first download.
 
 `lib/data/place_ids.dart` lists the rows of `places` that the app already had. These keep their photo, tip, coordinates and English texts from `lib/data/governorates`, and disappear if their row is deleted or has `is_active` off. Bundled places that are not in the list always show. Bundled services show where a table has no car rental office or no hospital for a governorate.
 
 Bundled services use `Place.service`, which has phone numbers instead of a season and visit length. Where `approximate` is set, the maps button searches for the name instead of the coordinates. A category without an office in a governorate shows a map search.
 
-To add a photo to a place, save it as `assets/photos/places/<place id>.jpg`, set `hasPhoto: true` on the place and add a credit in `lib/data/photo_credits.dart`.
+To add a photo to a place in the database, upload it to the `place-photos` bucket in Supabase Storage as `<place_id>.jpg` and add its public link to the `place_images` table. The app shows the photo with `is_primary`, or else the first by `display_order`. Without a connection it shows the bundled photo of the place, if there is one.
+
+To bundle a photo with the app, save it as `assets/photos/places/<place id>.jpg`, set `hasPhoto: true` on the place and add a credit in `lib/data/photo_credits.dart`.
 
 ## Credits
 
-- Photos from Wikimedia Commons, listed in `lib/data/photo_credits.dart`
+- Bundled photos from Wikimedia Commons, listed in `lib/data/photo_credits.dart`
 - Governorate borders by [Golbez](https://commons.wikimedia.org/wiki/File:Jordan_governorates_blank.png), from [geoBoundaries](https://www.geoboundaries.org), CC BY 2.5
 - Locations of hospitals and car rental offices from [OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL 1.0. Phone numbers of car rental offices from the [Land Transport Regulatory Commission](https://ltrc.gov.jo)
 - Readex Pro font, SIL Open Font License 1.1

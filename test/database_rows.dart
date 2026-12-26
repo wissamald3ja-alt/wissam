@@ -115,6 +115,9 @@ const placeRows = [
     'opening_hours': null,
     'latitude': 29.51,
     'longitude': 35.01,
+    'place_images': [
+      {'image_url': 'https://example.com/16.jpg', 'is_primary': true, 'display_order': 1},
+    ],
   },
   {
     'place_id': 64,
@@ -129,6 +132,7 @@ const placeRows = [
     'opening_hours': '24 ساعة',
     'latitude': 32.0615,
     'longitude': 36.0912,
+    'place_images': [],
   },
   {
     'place_id': 141,

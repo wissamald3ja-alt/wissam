@@ -95,7 +95,7 @@
   "photoBy": "Photo: {author}, {license}",
   "@photoBy": {"placeholders": {"author": {"type": "String"}, "license": {"type": "String"}}},
   "photoCredits": "Photo and map credits",
-  "photoCreditsNote": "Photos come from Wikimedia Commons and were cropped and resized for this app.",
+  "photoCreditsNote": "The photos listed here come from Wikimedia Commons and were cropped and resized for this app.",
   "mapCredit": "Governorate borders",
   "servicesCredit": "Hospital and car rental locations",
   "licences": "Open-source licences",

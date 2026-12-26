@@ -310,7 +310,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get photoCredits => 'حقوق الصور والخريطة';
 
   @override
-  String get photoCreditsNote => 'الصور من ويكيميديا كومنز، وقد قُصّت وغُيّر حجمها لهذا التطبيق.';
+  String get photoCreditsNote =>
+      'الصور المذكورة هنا من ويكيميديا كومنز، وقد قُصّت وغُيّر حجمها لهذا التطبيق.';
 
   @override
   String get mapCredit => 'حدود المحافظات';

@@ -303,7 +303,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get photoCreditsNote =>
-      'Photos come from Wikimedia Commons and were cropped and resized for this app.';
+      'The photos listed here come from Wikimedia Commons and were cropped and resized for this app.';
 
   @override
   String get mapCredit => 'Governorate borders';

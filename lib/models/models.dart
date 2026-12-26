@@ -99,7 +99,8 @@ class Place {
     required this.lng,
     this.approximate = false,
     this.hasPhoto = false,
-  }) : address = null,
+  }) : photoUrl = null,
+       address = null,
        hours = null,
        phones = const [],
        findByName = false;
@@ -122,7 +123,8 @@ class Place {
        minHours = null,
        maxHours = null,
        findByName = approximate,
-       hasPhoto = false;
+       hasPhoto = false,
+       photoUrl = null;
 
   /// A sight from the database. It has a season and visit length only if it is bundled too.
   const Place.loaded({
@@ -143,6 +145,7 @@ class Place {
     required this.approximate,
     required this.findByName,
     required this.hasPhoto,
+    this.photoUrl,
   });
 
   final String id;
@@ -178,9 +181,15 @@ class Place {
   /// The coordinates may be far off, so the maps button searches for the name.
   final bool findByName;
 
+  /// Whether a photo is bundled.
   final bool hasPhoto;
 
+  /// From the database. The bundled [photo] stands in for it when it does not load.
+  final String? photoUrl;
+
   String? get photo => hasPhoto ? 'assets/photos/places/$id.jpg' : null;
+
+  bool get showsPhoto => hasPhoto || photoUrl != null;
 }
 
 class PhotoCredit {

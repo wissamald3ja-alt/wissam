@@ -13,7 +13,8 @@ const jerash = Governorate(
     en: 'The ruins of Roman Gerasa are at the heart of this small, hilly governorate north of Amman. The pine forest of Dibeen and the hill town of Souf are a short distance away.',
   ),
   bestSeason: LocalText(ar: 'من آذار إلى أيار', en: 'March to May'),
-  kmFromAmman: 48,
+  lat: 32.2747,
+  lng: 35.8961,
   places: [
     Place(
       id: 'jerash-archaeological-city',
@@ -355,6 +356,27 @@ const jerash = Governorate(
       maxHours: 1.5,
       lat: 32.2782,
       lng: 35.8944,
+    ),
+    Place.service(
+      id: 'jerash-government-hospital',
+      category: PlaceCategory.medical,
+      name: LocalText(ar: 'مستشفى جرش الحكومي', en: 'Jerash Government Hospital'),
+      summary: LocalText(
+        ar: 'المستشفى الحكومي الوحيد في المحافظة',
+        en: 'The only government hospital in the governorate',
+      ),
+      about: LocalText(
+        ar: 'في المستشفى نحو 136 سريرًا وقسم للطوارئ، وتديره وزارة الصحة. يقع بين الأحياء السكنية في مدينة جرش.',
+        en: 'The hospital has about 136 beds and an emergency department, and is run by the Ministry of Health. It stands among the houses of Jerash city.',
+      ),
+      tip: LocalText(
+        ar: 'الشوارع حول المدخل وقسم الطوارئ مزدحمة في العادة، فاترك وقتًا إضافيًا للوصول.',
+        en: 'The streets around the entrance and the emergency department are often jammed, so allow extra time.',
+      ),
+      phone: '02 634 0271',
+      lat: 32.2747,
+      lng: 35.8961,
+      approximate: true,
     ),
   ],
 );

@@ -26,6 +26,8 @@ void main() {
   test('every governorate has places in every category', () {
     for (final governorate in governorates) {
       for (final category in PlaceCategory.values) {
+        // Some have no office with a reliable source. The app offers a map search instead.
+        if (category == PlaceCategory.carRental) continue;
         expect(governorate.placesIn(category), isNotEmpty, reason: '${governorate.id} $category');
       }
     }
@@ -62,10 +64,33 @@ void main() {
     }
   });
 
+  test('main towns are inside their governorate', () {
+    for (final governorate in governorates) {
+      final outline = MapPaths.outlines[governorate.id]!;
+      final town = MapPaths.project(governorate.lat, governorate.lng);
+      expect(outline.contains(town), isTrue, reason: governorate.id);
+    }
+  });
+
   test('visit lengths are valid', () {
-    for (final (place, _) in places) {
+    for (final (place, _) in places.where((entry) => !entry.$1.category.isService)) {
       expect(place.minHours, greaterThan(0), reason: place.id);
-      expect(place.maxHours, greaterThanOrEqualTo(place.minHours), reason: place.id);
+      expect(place.maxHours, greaterThanOrEqualTo(place.minHours!), reason: place.id);
+    }
+  });
+
+  test('only services leave out the season and visit length', () {
+    for (final (place, _) in places) {
+      expect(place.season == null, place.category.isService, reason: place.id);
+      expect(place.minHours == null, place.category.isService, reason: place.id);
+    }
+  });
+
+  test('phone numbers can be dialled', () {
+    for (final (place, _) in places) {
+      if (place.phone case final phone?) {
+        expect(phone, matches(RegExp(r'^0\d{1,2} \d{3} \d{4}$')), reason: place.id);
+      }
     }
   });
 
@@ -84,7 +109,7 @@ void main() {
         (p.id, p.summary),
         (p.id, p.about),
         if (p.tip case final tip?) (p.id, tip),
-        (p.id, p.season),
+        if (p.season case final season?) (p.id, season),
       ],
     ];
     for (final (id, text) in texts) {

@@ -195,6 +195,18 @@ abstract class AppLocalizations {
   /// **'Culture and heritage'**
   String get categoryCulture;
 
+  /// No description provided for @categoryMedical.
+  ///
+  /// In en, this message translates to:
+  /// **'Medical centres'**
+  String get categoryMedical;
+
+  /// No description provided for @categoryCarRental.
+  ///
+  /// In en, this message translates to:
+  /// **'Car rental'**
+  String get categoryCarRental;
+
   /// No description provided for @placeSubtitle.
   ///
   /// In en, this message translates to:
@@ -207,11 +219,47 @@ abstract class AppLocalizations {
   /// **'What to see in {name}'**
   String exploreGovernorate(String name);
 
-  /// No description provided for @fromAmman.
+  /// No description provided for @fromYou.
   ///
   /// In en, this message translates to:
-  /// **'From Amman'**
-  String get fromAmman;
+  /// **'From you (straight line)'**
+  String get fromYou;
+
+  /// No description provided for @locating.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding your location…'**
+  String get locating;
+
+  /// No description provided for @showDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Show distance'**
+  String get showDistance;
+
+  /// No description provided for @locationDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow the app to use your location to see the distance.'**
+  String get locationDenied;
+
+  /// No description provided for @locationBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Location is blocked. Allow it in the settings of your browser or device.'**
+  String get locationBlocked;
+
+  /// No description provided for @locationOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Location is turned off. Turn it on and try again.'**
+  String get locationOff;
+
+  /// No description provided for @locationFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your location could not be found. Try again.'**
+  String get locationFailed;
 
   /// No description provided for @bestTime.
   ///
@@ -266,6 +314,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open in maps'**
   String get openInMaps;
+
+  /// No description provided for @searchInMaps.
+  ///
+  /// In en, this message translates to:
+  /// **'Search in maps'**
+  String get searchInMaps;
+
+  /// No description provided for @serviceSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'{category} in {governorate}, Jordan'**
+  String serviceSearch(String category, String governorate);
+
+  /// No description provided for @noServices.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is listed in {governorate} yet. Search in maps for the nearest one.'**
+  String noServices(String governorate);
+
+  /// No description provided for @callNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Call {number}'**
+  String callNumber(String number);
 
   /// No description provided for @showArabicName.
   ///
@@ -500,6 +572,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Governorate borders'**
   String get mapCredit;
+
+  /// No description provided for @servicesCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Hospital and car rental locations'**
+  String get servicesCredit;
 
   /// No description provided for @licences.
   ///

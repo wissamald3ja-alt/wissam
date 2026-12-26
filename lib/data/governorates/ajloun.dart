@@ -16,7 +16,8 @@ const ajloun = Governorate(
     en: 'Green hill country north-west of Amman, with oak woods, springs and small farming towns. The wadis below the castle and Mar Elias run west to the Jordan Valley.',
   ),
   bestSeason: LocalText(ar: 'من آذار إلى أيار', en: 'March to May'),
-  kmFromAmman: 70,
+  lat: 32.3326,
+  lng: 35.7517,
   places: [
     Place(
       id: 'ajloun-cable-car',
@@ -310,6 +311,34 @@ const ajloun = Governorate(
       lat: 32.4059,
       lng: 35.7414,
       approximate: true,
+    ),
+    Place.service(
+      id: 'al-iman-hospital-ajloun',
+      category: PlaceCategory.medical,
+      name: LocalText(ar: 'مستشفى الإيمان الحكومي', en: 'Al-Iman Government Hospital'),
+      summary: LocalText(ar: 'المستشفى الحكومي في عجلون', en: 'Government hospital in Ajloun'),
+      about: LocalText(
+        ar: 'انتقل المستشفى سنة 2022 إلى مبنى جديد يتسع لنحو 250 سريرًا، وتديره وزارة الصحة.',
+        en: 'The hospital moved in 2022 to a new building with room for about 250 beds. It is run by the Ministry of Health.',
+      ),
+      lat: 32.3326,
+      lng: 35.7517,
+      approximate: true,
+    ),
+    Place.service(
+      id: 'princess-haya-military-hospital',
+      category: PlaceCategory.medical,
+      name: LocalText(ar: 'مستشفى الأميرة هيا العسكري', en: 'Princess Haya Military Hospital'),
+      summary: LocalText(
+        ar: 'مستشفى عسكري في منطقة صخرة',
+        en: 'Military hospital in the Sakhra area',
+      ),
+      about: LocalText(
+        ar: 'يقع المستشفى شرق مدينة عجلون في منطقة صخرة، ويتبع للخدمات الطبية الملكية.',
+        en: 'The hospital is east of Ajloun town, in the Sakhra area, and belongs to the Royal Medical Services.',
+      ),
+      lat: 32.3439,
+      lng: 35.8194,
     ),
   ],
 );

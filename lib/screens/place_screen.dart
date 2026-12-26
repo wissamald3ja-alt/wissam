@@ -104,15 +104,25 @@ class PlaceScreen extends StatelessWidget {
                       const SizedBox(height: 20),
                     ],
                     Text(place.about.of(context), style: text.bodyLarge),
-                    const SizedBox(height: 24),
-                    Wrap(
-                      spacing: 36,
-                      runSpacing: 16,
-                      children: [
-                        Fact(label: l10n.visitLength, value: place.visit(context)),
-                        Fact(label: l10n.bestTime, value: place.season.of(context)),
-                      ],
-                    ),
+                    if ((place.visit(context), place.season) case (
+                      final visit?,
+                      final season?,
+                    )) ...[
+                      const SizedBox(height: 24),
+                      Wrap(
+                        spacing: 36,
+                        runSpacing: 16,
+                        children: [
+                          Fact(label: l10n.visitLength, value: visit),
+                          Fact(label: l10n.bestTime, value: season.of(context)),
+                        ],
+                      ),
+                    ],
+                    for (final number in [
+                      ?place.phone,
+                      if (place.category == PlaceCategory.medical) emergencyNumber,
+                    ])
+                      Padding(padding: const EdgeInsets.only(top: 16), child: _CallButton(number)),
                     if (tip != null) ...[
                       const SizedBox(height: 32),
                       Heading(l10n.tip),
@@ -154,15 +164,40 @@ class PlaceScreen extends StatelessWidget {
           ),
         ],
       ),
-      bottomNavigationBar: _MapButton(place: place),
+      bottomNavigationBar: _MapButton(place: place, governorate: governorate),
+    );
+  }
+}
+
+class _CallButton extends StatelessWidget {
+  const _CallButton(this.number);
+
+  final String number;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final text = formatPhone(number);
+    return OutlinedButton.icon(
+      onPressed: () async {
+        final opened = await openLink(callLink(number));
+        if (!opened && context.mounted) showMessage(context, l10n.couldNotOpenDialler(text));
+      },
+      icon: const Icon(Icons.call_rounded),
+      label: Text(number == emergencyNumber ? l10n.emergency(number) : l10n.callNumber(text)),
     );
   }
 }
 
 class _MapButton extends StatelessWidget {
-  const _MapButton({required this.place});
+  const _MapButton({required this.place, required this.governorate});
 
   final Place place;
+  final Governorate governorate;
+
+  Uri _link(MapApp app) => place.category.isService && place.approximate
+      ? mapSearchLink(app, '${place.name.ar}، ${governorate.name.ar}، الأردن')
+      : mapLink(app, place.lat, place.lng);
 
   @override
   Widget build(BuildContext context) {
@@ -179,8 +214,7 @@ class _MapButton extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
             child: FilledButton.icon(
               onPressed: () async {
-                final app = Settings.read(context).mapApp;
-                final opened = await openLink(mapLink(app, place.lat, place.lng));
+                final opened = await openLink(_link(Settings.read(context).mapApp));
                 if (!opened && context.mounted) {
                   showMessage(context, context.l10n.couldNotOpenMaps);
                 }

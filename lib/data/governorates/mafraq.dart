@@ -16,7 +16,8 @@ const mafraq = Governorate(
     ar: 'آذار ونيسان، وتشرين الأول والثاني',
     en: 'March to April, October to November',
   ),
-  kmFromAmman: 65,
+  lat: 32.3429,
+  lng: 36.208,
   places: [
     Place(
       id: 'umm-al-jimal',
@@ -341,6 +342,57 @@ const mafraq = Governorate(
       maxHours: 3,
       lat: 32.3267,
       lng: 36.3697,
+      approximate: true,
+    ),
+    Place.service(
+      id: 'mafraq-government-hospital',
+      category: PlaceCategory.medical,
+      name: LocalText(ar: 'مستشفى المفرق الحكومي', en: 'Mafraq Government Hospital'),
+      summary: LocalText(
+        ar: 'المستشفى الحكومي في مدينة المفرق',
+        en: 'Government hospital in Mafraq city',
+      ),
+      about: LocalText(
+        ar: 'فيه قسم للطوارئ وعيادات اختصاص، منها الأعصاب والسكري والأمراض الصدرية. تديره وزارة الصحة.',
+        en: 'It has an emergency department and specialist clinics, including neurology, diabetes and chest diseases. The Ministry of Health runs it.',
+      ),
+      lat: 32.344,
+      lng: 36.1977,
+    ),
+    Place.service(
+      id: 'king-talal-military-hospital',
+      category: PlaceCategory.medical,
+      name: LocalText(ar: 'مستشفى الملك طلال العسكري', en: 'King Talal Military Hospital'),
+      summary: LocalText(
+        ar: 'مستشفى عسكري شرق مدينة المفرق',
+        en: 'Military hospital in eastern Mafraq',
+      ),
+      about: LocalText(
+        ar: 'يقع المستشفى على الطرف الشرقي لمدينة المفرق، ويتبع للخدمات الطبية الملكية.',
+        en: 'The hospital is on the eastern edge of Mafraq city and belongs to the Royal Medical Services.',
+      ),
+      lat: 32.3316,
+      lng: 36.2249,
+    ),
+    Place.service(
+      id: 'al-mafraq-car-rental',
+      category: PlaceCategory.carRental,
+      name: LocalText(ar: 'المفرق لتأجير السيارات', en: 'Al-Mafraq Car Rental'),
+      summary: LocalText(
+        ar: 'مكتب مسجّل في محافظة المفرق',
+        en: 'Registered office in Mafraq governorate',
+      ),
+      about: LocalText(
+        ar: 'المكتب في قائمة هيئة تنظيم النقل البري لمكاتب تأجير السيارات السياحية في محافظة المفرق. لا تذكر القائمة عنوانًا مفصّلًا، فاسأل عن الموقع حين تتصل.',
+        en: 'The Land Transport Regulatory Commission lists this office among the tourist car rental offices of Mafraq governorate. The list gives no street address, so ask for directions when you call.',
+      ),
+      tip: LocalText(
+        ar: 'اتصل قبل أن تذهب، فقد يتغير العنوان أو الرقم.',
+        en: 'Call before you go. The address or number may have changed.',
+      ),
+      phone: '02 623 3533',
+      lat: 32.3429,
+      lng: 36.208,
       approximate: true,
     ),
   ],

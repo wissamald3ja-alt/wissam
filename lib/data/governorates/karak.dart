@@ -19,7 +19,8 @@ const karak = Governorate(
     ar: 'من آذار إلى أيار، وتشرين الأول والثاني',
     en: 'March to May, October to November',
   ),
-  kmFromAmman: 124,
+  lat: 31.1837,
+  lng: 35.7017,
   places: [
     Place(
       id: 'wadi-ibn-hammad-hot-springs',
@@ -388,6 +389,33 @@ const karak = Governorate(
       maxHours: 1,
       lat: 31.1822,
       lng: 35.7017,
+    ),
+    Place.service(
+      id: 'karak-government-hospital',
+      category: PlaceCategory.medical,
+      name: LocalText(ar: 'مستشفى الكرك الحكومي', en: 'Karak Government Hospital'),
+      summary: LocalText(
+        ar: 'المستشفى الحكومي جنوب شرق المدينة',
+        en: 'Government hospital south-east of the city',
+      ),
+      about: LocalText(
+        ar: 'يقع المستشفى خارج البلدة القديمة، على بعد نحو أربعة كيلومترات من القلعة. تديره وزارة الصحة، وفيه قسم للطوارئ.',
+        en: 'The hospital is outside the old town, about four kilometres from the castle. The Ministry of Health runs it, and it has an emergency department.',
+      ),
+      lat: 31.1473,
+      lng: 35.7254,
+    ),
+    Place.service(
+      id: 'italian-hospital-karak',
+      category: PlaceCategory.medical,
+      name: LocalText(ar: 'المستشفى الإيطالي في الكرك', en: 'Italian Hospital, Karak'),
+      summary: LocalText(ar: 'مستشفى في مدينة الكرك', en: 'Hospital in Karak city'),
+      about: LocalText(
+        ar: 'يقع المستشفى في المدينة نفسها، على بعد أقل من كيلومتر من قلعة الكرك.',
+        en: 'The hospital is in the city itself, less than a kilometre from Karak Castle.',
+      ),
+      lat: 31.1865,
+      lng: 35.702,
     ),
   ],
 );

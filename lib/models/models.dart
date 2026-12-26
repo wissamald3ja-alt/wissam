@@ -19,11 +19,16 @@ enum PlaceCategory {
   nature(Icons.landscape_rounded),
   antiquities(Icons.account_balance_rounded),
   dams(Icons.water_rounded),
-  culture(Icons.palette_rounded);
+  culture(Icons.palette_rounded),
+  medical(Icons.local_hospital_rounded),
+  carRental(Icons.car_rental_rounded);
 
   const PlaceCategory(this.icon);
 
   final IconData icon;
+
+  /// Somewhere to get help or a car, not a sight to visit.
+  bool get isService => this == medical || this == carRental;
 }
 
 class Governorate {
@@ -35,7 +40,8 @@ class Governorate {
     required this.tagline,
     required this.about,
     required this.bestSeason,
-    required this.kmFromAmman,
+    required this.lat,
+    required this.lng,
     required this.places,
   });
 
@@ -50,8 +56,9 @@ class Governorate {
   final LocalText about;
   final LocalText bestSeason;
 
-  /// Road distance from Amman to the main town.
-  final int kmFromAmman;
+  /// The main town. Distances from the user are measured to it.
+  final double lat;
+  final double lng;
 
   final List<Place> places;
 
@@ -71,14 +78,31 @@ class Place {
     required this.summary,
     required this.about,
     this.tip,
-    required this.season,
-    required this.minHours,
-    required this.maxHours,
+    required LocalText this.season,
+    required double this.minHours,
+    required double this.maxHours,
     required this.lat,
     required this.lng,
     this.approximate = false,
     this.hasPhoto = false,
-  });
+  }) : phone = null;
+
+  /// A hospital or a car rental office. These have no season or visit length.
+  const Place.service({
+    required this.id,
+    required this.category,
+    required this.name,
+    required this.summary,
+    required this.about,
+    this.tip,
+    this.phone,
+    required this.lat,
+    required this.lng,
+    this.approximate = false,
+  }) : season = null,
+       minHours = null,
+       maxHours = null,
+       hasPhoto = false;
 
   final String id;
   final PlaceCategory category;
@@ -87,11 +111,15 @@ class Place {
   final LocalText about;
   final LocalText? tip;
 
-  /// Best months or time of day.
-  final LocalText season;
+  /// Best months or time of day. Null for services.
+  final LocalText? season;
 
-  final double minHours;
-  final double maxHours;
+  /// Null for services.
+  final double? minHours;
+  final double? maxHours;
+
+  /// As dialled inside Jordan, with spaces: '05 324 4100'.
+  final String? phone;
 
   final double lat;
   final double lng;
@@ -121,6 +149,7 @@ class PhotoCredit {
 
   /// 'CC BY-SA 3.0 de' is at /licenses/by-sa/3.0/de/.
   String get licenseUrl {
+    if (license.startsWith('ODbL')) return 'https://opendatacommons.org/licenses/odbl/1-0/';
     final path = license.toLowerCase().replaceFirst('cc ', '').replaceAll(' ', '/');
     return 'https://creativecommons.org/licenses/$path/';
   }

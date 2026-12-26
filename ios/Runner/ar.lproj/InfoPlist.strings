@@ -1,1 +1,2 @@
 CFBundleDisplayName = "مسار الأردن";
+NSLocationWhenInUseUsageDescription = "يُستخدم موقعك لعرض المسافة بينك وبين كل محافظة.";

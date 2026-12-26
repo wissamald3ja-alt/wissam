@@ -19,7 +19,7 @@ class CreditsSheet extends StatelessWidget {
       builder: (context, controller) => ListView.builder(
         controller: controller,
         padding: EdgeInsets.only(bottom: 24 + MediaQuery.viewPaddingOf(context).bottom),
-        itemCount: photoCredits.length + 2,
+        itemCount: photoCredits.length + 3,
         itemBuilder: (context, index) => switch (index) {
           0 => Padding(
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
@@ -41,7 +41,16 @@ class CreditsSheet extends StatelessWidget {
               source: 'https://www.geoboundaries.org/',
             ),
           ),
-          _ => _CreditTile(photoCredits[index - 2]),
+          2 => _CreditTile(
+            PhotoCredit(
+              asset: '',
+              title: l10n.servicesCredit,
+              author: 'OpenStreetMap contributors',
+              license: 'ODbL 1.0',
+              source: 'https://www.openstreetmap.org/copyright',
+            ),
+          ),
+          _ => _CreditTile(photoCredits[index - 3]),
         },
       ),
     );

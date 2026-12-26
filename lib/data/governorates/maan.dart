@@ -16,7 +16,8 @@ const maan = Governorate(
     ar: 'من آذار إلى أيار، ومن أيلول إلى تشرين الثاني',
     en: 'March to May, September to November',
   ),
-  kmFromAmman: 216,
+  lat: 30.1962,
+  lng: 35.7341,
   places: [
     Place(
       id: 'wadi-musa',
@@ -436,6 +437,55 @@ const maan = Governorate(
       maxHours: 8,
       lat: 30.317,
       lng: 35.4064,
+    ),
+    Place.service(
+      id: 'queen-rania-hospital-wadi-musa',
+      category: PlaceCategory.medical,
+      name: LocalText(ar: 'مستشفى الملكة رانيا', en: 'Queen Rania Hospital'),
+      summary: LocalText(
+        ar: 'المستشفى الحكومي في منطقة البتراء',
+        en: 'Government hospital in the Petra area',
+      ),
+      about: LocalText(
+        ar: 'يقع المستشفى جنوب وادي موسى باتجاه بلدة الطيبة، وتديره وزارة الصحة.',
+        en: 'The hospital is south of Wadi Musa, towards the village of Taybeh. The Ministry of Health runs it.',
+      ),
+      lat: 30.2504,
+      lng: 35.4662,
+      approximate: true,
+    ),
+    Place.service(
+      id: 'maan-government-hospital',
+      category: PlaceCategory.medical,
+      name: LocalText(ar: 'مستشفى معان الحكومي', en: "Ma'an Government Hospital"),
+      summary: LocalText(
+        ar: 'المستشفى الحكومي في مدينة معان',
+        en: "Government hospital in Ma'an city",
+      ),
+      about: LocalText(
+        ar: 'يقع المستشفى داخل مدينة معان، على بعد أقل من كيلومتر من وسطها. تديره وزارة الصحة، وفيه قسم للطوارئ.',
+        en: "The hospital is in Ma'an city, less than a kilometre from the centre. The Ministry of Health runs it, and it has an emergency department.",
+      ),
+      lat: 30.191,
+      lng: 35.7284,
+    ),
+    Place.service(
+      id: 'petra-car-rental',
+      category: PlaceCategory.carRental,
+      name: LocalText(ar: 'بتراء لتأجير السيارات', en: 'Petra Car Rental'),
+      summary: LocalText(ar: 'مكتب في البتراء', en: 'Office in Petra'),
+      about: LocalText(
+        ar: 'المكتب في قائمة هيئة تنظيم النقل البري لمكاتب تأجير السيارات السياحية، وعنوانه فيها البتراء من دون اسم شارع. اسأل عن الموقع حين تتصل.',
+        en: 'The Land Transport Regulatory Commission lists this office among the tourist car rental offices. The list gives only Petra as the address, so ask for directions when you call.',
+      ),
+      tip: LocalText(
+        ar: 'اتصل قبل أن تذهب، فقد يتغير العنوان أو الرقم.',
+        en: 'Call before you go. The address or number may have changed.',
+      ),
+      phone: '079 965 6666',
+      lat: 30.3217,
+      lng: 35.4801,
+      approximate: true,
     ),
   ],
 );

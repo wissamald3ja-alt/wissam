@@ -13,7 +13,8 @@ const zarqa = Governorate(
     en: 'Zarqa city, north-east of Amman, is industrial, and most visitors come for the desert to its east. That is where you find Quseir Amra, the black castle and the wetland at Azraq, and the oryx of Shaumari.',
   ),
   bestSeason: LocalText(ar: 'من تشرين الأول إلى نيسان', en: 'October to April'),
-  kmFromAmman: 25,
+  lat: 32.0728,
+  lng: 36.088,
   places: [
     Place(
       id: 'wadi-ad-dahek',
@@ -328,6 +329,39 @@ const zarqa = Governorate(
       maxHours: 3,
       lat: 32.0496,
       lng: 36.0953,
+      approximate: true,
+    ),
+    Place.service(
+      id: 'new-zarqa-government-hospital',
+      category: PlaceCategory.medical,
+      name: LocalText(ar: 'مستشفى الزرقاء الحكومي الجديد', en: 'New Zarqa Government Hospital'),
+      summary: LocalText(
+        ar: 'المستشفى الحكومي شرق مدينة الزرقاء',
+        en: 'Government hospital east of Zarqa city',
+      ),
+      about: LocalText(
+        ar: 'يقع المستشفى خارج وسط المدينة من جهة الشرق، وتديره وزارة الصحة، وفيه قسم للطوارئ.',
+        en: 'The hospital is outside the city centre, to the east. The Ministry of Health runs it, and it has an emergency department.',
+      ),
+      lat: 32.0748,
+      lng: 36.1299,
+    ),
+    Place.service(
+      id: 'hala-car-rental-zarqa',
+      category: PlaceCategory.carRental,
+      name: LocalText(ar: 'مكتب حلا لتأجير السيارات', en: 'Hala Car Rental'),
+      summary: LocalText(ar: 'مكتب في الزرقاء الجديدة', en: 'Office in New Zarqa'),
+      about: LocalText(
+        ar: 'المكتب في شارع سلطي السموعي في الزرقاء الجديدة قرب روضة المواكب، وهو في قائمة هيئة تنظيم النقل البري لمكاتب تأجير السيارات السياحية.',
+        en: "The office is on Salti al-Samou'i Street in New Zarqa, near Al-Mawakeb kindergarten. The Land Transport Regulatory Commission lists it among the tourist car rental offices.",
+      ),
+      tip: LocalText(
+        ar: 'اتصل قبل أن تذهب، فقد يتغير العنوان أو الرقم.',
+        en: 'Call before you go. The address or number may have changed.',
+      ),
+      phone: '05 386 0507',
+      lat: 32.0881,
+      lng: 36.0964,
       approximate: true,
     ),
   ],

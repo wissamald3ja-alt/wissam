@@ -18,7 +18,7 @@ class PlaceRow extends StatelessWidget {
   final Place place;
   final Governorate governorate;
 
-  /// Replaces the visit length in search results.
+  /// Replaces the visit length or phone number in search results.
   final bool showGovernorate;
 
   @override
@@ -31,6 +31,10 @@ class PlaceRow extends StatelessWidget {
       dimension: 104,
       child: PlaceThumbnail(place: place, governorate: governorate),
     );
+    final phone = place.phone;
+    final note = showGovernorate
+        ? governorate.name.of(context)
+        : place.visit(context) ?? (phone == null ? null : formatPhone(phone));
     final details = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -55,11 +59,10 @@ class PlaceRow extends StatelessWidget {
           place.summary.of(context),
           style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
         ),
-        const SizedBox(height: 6),
-        Text(
-          showGovernorate ? governorate.name.of(context) : place.visit(context),
-          style: theme.textTheme.labelMedium?.copyWith(color: scheme.primary),
-        ),
+        if (note != null) ...[
+          const SizedBox(height: 6),
+          Text(note, style: theme.textTheme.labelMedium?.copyWith(color: scheme.primary)),
+        ],
       ],
     );
     return Semantics(

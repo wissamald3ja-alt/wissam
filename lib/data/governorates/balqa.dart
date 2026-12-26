@@ -16,7 +16,8 @@ const balqa = Governorate(
     en: "Salt is up in the wooded hills. Below it are the Jordan Valley and the north shore of the Dead Sea, where most of the country's Dead Sea hotels stand at Sweimeh. Old Salt and the Baptism Site are both on the World Heritage List.",
   ),
   bestSeason: LocalText(ar: 'من آذار إلى أيار', en: 'March to May'),
-  kmFromAmman: 29,
+  lat: 32.0392,
+  lng: 35.7272,
   places: [
     Place(
       id: 'baptism-site-al-maghtas',
@@ -386,6 +387,39 @@ const balqa = Governorate(
       maxHours: 1,
       lat: 32.227,
       lng: 35.6195,
+    ),
+    Place.service(
+      id: 'al-hussein-new-salt-hospital',
+      category: PlaceCategory.medical,
+      name: LocalText(ar: 'مستشفى الحسين السلط الجديد', en: 'Al-Hussein New Salt Hospital'),
+      summary: LocalText(ar: 'المستشفى الحكومي في السلط', en: 'Government hospital in Salt'),
+      about: LocalText(
+        ar: 'يقع المستشفى على الطرف الشمالي الغربي لمدينة السلط، وتديره وزارة الصحة، وفيه قسم للطوارئ.',
+        en: 'The hospital is on the north-western edge of Salt. The Ministry of Health runs it, and it has an emergency department.',
+      ),
+      lat: 32.0625,
+      lng: 35.7076,
+    ),
+    Place.service(
+      id: 'rally-car-rental-king-hussein-bridge',
+      category: PlaceCategory.carRental,
+      name: LocalText(ar: 'مكتب رالي لتأجير السيارات', en: 'Rally Car Rental'),
+      summary: LocalText(
+        ar: 'عند جسر الملك حسين في الشونة الجنوبية',
+        en: 'By the King Hussein Bridge in South Shuneh',
+      ),
+      about: LocalText(
+        ar: 'المكتب مفيد لمن يصل عبر الجسر أو ينزل قرب البحر الميت. وهو في قائمة هيئة تنظيم النقل البري لمكاتب تأجير السيارات السياحية.',
+        en: 'Handy if you arrive over the bridge or are staying near the Dead Sea. The Land Transport Regulatory Commission lists it among the tourist car rental offices.',
+      ),
+      tip: LocalText(
+        ar: 'اتصل قبل أن تذهب، فقد يتغير العنوان أو الرقم.',
+        en: 'Call before you go. The address or number may have changed.',
+      ),
+      phone: '05 358 2555',
+      lat: 31.874,
+      lng: 35.548,
+      approximate: true,
     ),
   ],
 );

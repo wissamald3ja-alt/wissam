@@ -16,7 +16,8 @@ const madaba = Governorate(
     en: "Madaba's Byzantine mosaics are still on the floors of its churches and old houses. West and south of town the plateau ends, and the land drops steeply at Mount Nebo, Ma'in and Mujib.",
   ),
   bestSeason: LocalText(ar: 'من آذار إلى أيار', en: 'March to May'),
-  kmFromAmman: 33,
+  lat: 31.716,
+  lng: 35.7939,
   places: [
     Place(
       id: 'mount-nebo',
@@ -395,6 +396,52 @@ const madaba = Governorate(
       maxHours: 1.5,
       lat: 31.5663,
       lng: 35.636,
+      approximate: true,
+    ),
+    Place.service(
+      id: 'al-nadeem-hospital',
+      category: PlaceCategory.medical,
+      name: LocalText(ar: 'مستشفى النديم الحكومي', en: 'Al-Nadeem Government Hospital'),
+      summary: LocalText(
+        ar: 'المستشفى الحكومي في مدينة مادبا',
+        en: 'Government hospital in Madaba city',
+      ),
+      about: LocalText(
+        ar: 'أحد مستشفيين حكوميين في المحافظة، والآخر مستشفى الأميرة سلمى في ذيبان. تديره وزارة الصحة.',
+        en: 'One of two government hospitals in the governorate. The other is Princess Salma Hospital in Dhiban. The Ministry of Health runs both.',
+      ),
+      lat: 31.716,
+      lng: 35.7939,
+      approximate: true,
+    ),
+    Place.service(
+      id: 'al-mahabba-hospital',
+      category: PlaceCategory.medical,
+      name: LocalText(ar: 'مستشفى المحبة', en: 'Al-Mahabba Hospital'),
+      summary: LocalText(ar: 'مستشفى في شرق مادبا', en: 'Hospital in eastern Madaba'),
+      about: LocalText(
+        ar: 'يقع المستشفى على الجانب الشرقي من المدينة، على بعد نحو كيلومتر ونصف من وسطها.',
+        en: 'The hospital is on the eastern side of the city, about a kilometre and a half from the centre.',
+      ),
+      lat: 31.7215,
+      lng: 35.8079,
+    ),
+    Place.service(
+      id: 'dead-sea-car-rental-madaba',
+      category: PlaceCategory.carRental,
+      name: LocalText(ar: 'مكتب البحر الميت لتأجير السيارات', en: 'Dead Sea Car Rental'),
+      summary: LocalText(ar: 'مكتب في مدينة مادبا', en: 'Office in Madaba city'),
+      about: LocalText(
+        ar: 'مع أن اسمه البحر الميت فالمكتب في مدينة مادبا، في شارع فراس العجلوني. وهو في قائمة هيئة تنظيم النقل البري لمكاتب تأجير السيارات السياحية.',
+        en: 'Despite the name, the office is in Madaba city, on Firas al-Ajlouni Street. The Land Transport Regulatory Commission lists it among the tourist car rental offices.',
+      ),
+      tip: LocalText(
+        ar: 'اتصل قبل أن تذهب، فقد يتغير العنوان أو الرقم.',
+        en: 'Call before you go. The address or number may have changed.',
+      ),
+      phone: '05 324 4100',
+      lat: 31.7165,
+      lng: 35.7971,
       approximate: true,
     ),
   ],

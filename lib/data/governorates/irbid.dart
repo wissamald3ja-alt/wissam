@@ -13,7 +13,8 @@ const irbid = Governorate(
     en: 'Olive and oak hills fall away here to the Yarmouk River and the Jordan Valley. From Irbid city you can reach three Decapolis cities, Umm Qais, Pella and Abila, in about an hour or less.',
   ),
   bestSeason: LocalText(ar: 'من آذار إلى أيار', en: 'March to May'),
-  kmFromAmman: 90,
+  lat: 32.5556,
+  lng: 35.85,
   places: [
     Place(
       id: 'umm-qais',
@@ -382,6 +383,64 @@ const irbid = Governorate(
       maxHours: 1,
       lat: 32.6033,
       lng: 35.6146,
+    ),
+    Place.service(
+      id: 'king-abdullah-university-hospital',
+      category: PlaceCategory.medical,
+      name: LocalText(
+        ar: 'مستشفى الملك المؤسس عبد الله الجامعي',
+        en: 'King Abdullah University Hospital',
+      ),
+      summary: LocalText(
+        ar: 'المستشفى الجامعي في لواء الرمثا، شرق إربد',
+        en: 'University hospital in Ramtha district, east of Irbid',
+      ),
+      about: LocalText(
+        ar: 'هذا هو المستشفى التعليمي لجامعة العلوم والتكنولوجيا الأردنية، ويقع بجوار حرمها الجامعي شرق مدينة إربد. فيه قسم للطوارئ وعيادات اختصاص.',
+        en: 'The teaching hospital of Jordan University of Science and Technology stands beside the campus, east of Irbid city. It has an emergency department and specialist clinics.',
+      ),
+      lat: 32.5014,
+      lng: 35.9939,
+    ),
+    Place.service(
+      id: 'princess-basma-hospital',
+      category: PlaceCategory.medical,
+      name: LocalText(ar: 'مستشفى الأميرة بسمة', en: 'Princess Basma Hospital'),
+      summary: LocalText(
+        ar: 'المستشفى الحكومي في مدينة إربد',
+        en: 'Government hospital in Irbid city',
+      ),
+      about: LocalText(
+        ar: 'افتُتح المبنى الجديد في كانون الثاني 2026، وانتقل إليه قسم الطوارئ في الشهر التالي.',
+        en: 'The new building opened in January 2026, and the emergency department moved there the following month.',
+      ),
+      tip: LocalText(
+        ar: 'قل للسائق إنك تريد المبنى الجديد، فالمبنى القديم لم يعد يستقبل حالات الطوارئ.',
+        en: 'Tell the driver you want the new building. The old one no longer takes emergencies.',
+      ),
+      lat: 32.5298,
+      lng: 35.8293,
+    ),
+    Place.service(
+      id: 'al-murad-car-rental',
+      category: PlaceCategory.carRental,
+      name: LocalText(ar: 'مؤسسة المراد لتأجير السيارات', en: 'Al-Murad Car Rental'),
+      summary: LocalText(
+        ar: 'مكتب مسجّل في محافظة إربد',
+        en: 'Registered office in Irbid governorate',
+      ),
+      about: LocalText(
+        ar: 'المكتب في قائمة هيئة تنظيم النقل البري لمكاتب تأجير السيارات السياحية في محافظة إربد. لا تذكر القائمة عنوانًا مفصّلًا، فاسأل عن الموقع حين تتصل.',
+        en: 'The Land Transport Regulatory Commission lists this office among the tourist car rental offices of Irbid governorate. The list gives no street address, so ask for directions when you call.',
+      ),
+      tip: LocalText(
+        ar: 'اتصل قبل أن تذهب، فقد يتغير العنوان أو الرقم.',
+        en: 'Call before you go. The address or number may have changed.',
+      ),
+      phone: '02 738 4102',
+      lat: 32.5556,
+      lng: 35.85,
+      approximate: true,
     ),
   ],
 );

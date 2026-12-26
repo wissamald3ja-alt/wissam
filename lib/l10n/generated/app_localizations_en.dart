@@ -82,6 +82,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get categoryCulture => 'Culture and heritage';
 
   @override
+  String get categoryMedical => 'Medical centres';
+
+  @override
+  String get categoryCarRental => 'Car rental';
+
+  @override
   String placeSubtitle(String governorate, String category) {
     return '$governorate, $category';
   }
@@ -92,7 +98,27 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get fromAmman => 'From Amman';
+  String get fromYou => 'From you (straight line)';
+
+  @override
+  String get locating => 'Finding your location…';
+
+  @override
+  String get showDistance => 'Show distance';
+
+  @override
+  String get locationDenied =>
+      'Allow the app to use your location to see the distance.';
+
+  @override
+  String get locationBlocked =>
+      'Location is blocked. Allow it in the settings of your browser or device.';
+
+  @override
+  String get locationOff => 'Location is turned off. Turn it on and try again.';
+
+  @override
+  String get locationFailed => 'Your location could not be found. Try again.';
 
   @override
   String get bestTime => 'Best time';
@@ -126,6 +152,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get openInMaps => 'Open in maps';
+
+  @override
+  String get searchInMaps => 'Search in maps';
+
+  @override
+  String serviceSearch(String category, String governorate) {
+    return '$category in $governorate, Jordan';
+  }
+
+  @override
+  String noServices(String governorate) {
+    return 'Nothing is listed in $governorate yet. Search in maps for the nearest one.';
+  }
+
+  @override
+  String callNumber(String number) {
+    return 'Call $number';
+  }
 
   @override
   String get showArabicName => 'Show the name in Arabic';
@@ -257,6 +301,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mapCredit => 'Governorate borders';
+
+  @override
+  String get servicesCredit => 'Hospital and car rental locations';
 
   @override
   String get licences => 'Open-source licences';

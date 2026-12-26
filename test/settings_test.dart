@@ -158,4 +158,17 @@ void main() {
     );
     expect(mapLink(MapApp.waze, 30.3285, 35.4444).queryParameters['ll'], '30.3285,35.4444');
   });
+
+  test('mapSearchLink', () {
+    expect(
+      mapSearchLink(MapApp.google, 'Karak hospital').toString(),
+      'https://www.google.com/maps/search/?api=1&query=Karak+hospital',
+    );
+    expect(mapSearchLink(MapApp.apple, 'مستشفى الكرك').queryParameters['q'], 'مستشفى الكرك');
+    expect(mapSearchLink(MapApp.waze, 'مستشفى الكرك').queryParameters['q'], 'مستشفى الكرك');
+  });
+
+  test('callLink', () {
+    expect(callLink('05 324 4100').toString(), 'tel:053244100');
+  });
 }

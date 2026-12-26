@@ -19,7 +19,8 @@ const tafilah = Governorate(
     ar: 'من آذار إلى أيار، ومن أيلول إلى تشرين الثاني',
     en: 'March to May, September to November',
   ),
-  kmFromAmman: 180,
+  lat: 30.8375,
+  lng: 35.6044,
   places: [
     Place(
       id: 'afra-hot-springs',
@@ -360,6 +361,19 @@ const tafilah = Governorate(
       maxHours: 1,
       lat: 30.7392,
       lng: 35.6283,
+    ),
+    Place.service(
+      id: 'tafilah-government-hospital',
+      category: PlaceCategory.medical,
+      name: LocalText(ar: 'مستشفى الطفيلة الحكومي', en: 'Tafilah Government Hospital'),
+      summary: LocalText(ar: 'المستشفى الحكومي في الطفيلة', en: 'Government hospital in Tafilah'),
+      about: LocalText(
+        ar: 'افتُتح المستشفى سنة 2022 ويتسع لنحو 150 سريرًا، وفيه قسم للطوارئ وعيادات اختصاص. تديره وزارة الصحة.',
+        en: 'The hospital opened in 2022 with about 150 beds, an emergency department and specialist clinics. The Ministry of Health runs it.',
+      ),
+      lat: 30.8375,
+      lng: 35.6044,
+      approximate: true,
     ),
   ],
 );

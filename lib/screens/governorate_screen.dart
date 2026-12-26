@@ -2,8 +2,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../l10n/formats.dart';
 import '../models/models.dart';
-import '../settings/settings_controller.dart';
 import '../theme/app_theme.dart';
+import '../widgets/distance_fact.dart';
 import '../widgets/jordan_map.dart';
 import '../widgets/layout.dart';
 import '../widgets/photo.dart';
@@ -61,15 +61,7 @@ class GovernorateScreen extends StatelessWidget {
                       spacing: 36,
                       runSpacing: 16,
                       children: [
-                        if (governorate.kmFromAmman > 0)
-                          Fact(
-                            label: l10n.fromAmman,
-                            value: formatDistance(
-                              l10n,
-                              governorate.kmFromAmman,
-                              Settings.of(context).distanceUnit,
-                            ),
-                          ),
+                        DistanceFact(lat: governorate.lat, lng: governorate.lng),
                         Fact(label: l10n.bestTime, value: governorate.bestSeason.of(context)),
                       ],
                     ),
@@ -81,7 +73,10 @@ class GovernorateScreen extends StatelessWidget {
                         contentPadding: EdgeInsets.zero,
                         leading: Icon(category.icon, color: theme.colorScheme.primary),
                         title: Text(category.title(l10n)),
-                        subtitle: Text(l10n.placeCount(governorate.placesIn(category).length)),
+                        subtitle: Text(switch (governorate.placesIn(category).length) {
+                          0 => l10n.searchInMaps,
+                          final count => l10n.placeCount(count),
+                        }),
                         onTap: () => openScreen(
                           context,
                           PlacesScreen(governorate: governorate, initialCategory: category),

@@ -88,6 +88,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get categoryCulture => 'ثقافة وتراث';
 
   @override
+  String get categoryMedical => 'مراكز طبية';
+
+  @override
+  String get categoryCarRental => 'تأجير سيارات';
+
+  @override
   String placeSubtitle(String governorate, String category) {
     return '$governorate، $category';
   }
@@ -98,7 +104,26 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get fromAmman => 'المسافة من عمّان';
+  String get fromYou => 'المسافة من موقعك (خط مستقيم)';
+
+  @override
+  String get locating => 'جارٍ تحديد موقعك…';
+
+  @override
+  String get showDistance => 'اعرض المسافة';
+
+  @override
+  String get locationDenied => 'اسمح للتطبيق باستخدام موقعك لترى المسافة.';
+
+  @override
+  String get locationBlocked =>
+      'الوصول إلى موقعك ممنوع. اسمح به من إعدادات المتصفح أو الجهاز.';
+
+  @override
+  String get locationOff => 'خدمة الموقع مغلقة. شغّلها ثم حاول من جديد.';
+
+  @override
+  String get locationFailed => 'تعذّر تحديد موقعك. حاول من جديد.';
 
   @override
   String get bestTime => 'أفضل وقت';
@@ -132,6 +157,24 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get openInMaps => 'افتح في الخرائط';
+
+  @override
+  String get searchInMaps => 'ابحث في الخرائط';
+
+  @override
+  String serviceSearch(String category, String governorate) {
+    return '$category في $governorate، الأردن';
+  }
+
+  @override
+  String noServices(String governorate) {
+    return 'لا أماكن مسجّلة هنا في $governorate بعد. ابحث في الخرائط عن الأقرب إليك.';
+  }
+
+  @override
+  String callNumber(String number) {
+    return 'اتصل بالرقم $number';
+  }
 
   @override
   String get showArabicName => 'اعرض الاسم بخط كبير';
@@ -265,6 +308,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get mapCredit => 'حدود المحافظات';
+
+  @override
+  String get servicesCredit => 'مواقع المستشفيات ومكاتب التأجير';
 
   @override
   String get licences => 'تراخيص البرمجيات مفتوحة المصدر';

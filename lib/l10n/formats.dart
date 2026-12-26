@@ -30,6 +30,8 @@ extension CategoryText on PlaceCategory {
     PlaceCategory.antiquities => l10n.categoryAntiquities,
     PlaceCategory.dams => l10n.categoryDams,
     PlaceCategory.culture => l10n.categoryCulture,
+    PlaceCategory.medical => l10n.categoryMedical,
+    PlaceCategory.carRental => l10n.categoryCarRental,
   };
 }
 
@@ -38,8 +40,15 @@ String formatDistance(AppLocalizations l10n, int kilometres, DistanceUnit unit) 
   DistanceUnit.miles => l10n.miles((kilometres * 0.621371).round()),
 };
 
+/// The isolates keep the groups of digits in order in Arabic text.
+String formatPhone(String number) => '\u2066$number\u2069';
+
 extension VisitText on Place {
-  String visit(BuildContext context) => formatVisit(minHours, maxHours, context.languageCode);
+  /// Null for services.
+  String? visit(BuildContext context) => switch ((minHours, maxHours)) {
+    (final min?, final max?) => formatVisit(min, max, context.languageCode),
+    _ => null,
+  };
 }
 
 String formatVisit(double min, double max, String languageCode) =>

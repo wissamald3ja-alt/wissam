@@ -2,10 +2,12 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:geolocator/geolocator.dart' show GeolocatorPlatform, LocationPermission;
 import 'package:masar_jordan/app.dart';
 import 'package:masar_jordan/data/governorates.dart';
 import 'package:masar_jordan/data/photo_credits.dart';
 import 'package:masar_jordan/l10n/formats.dart';
+import 'package:masar_jordan/location/location_controller.dart';
 import 'package:masar_jordan/models/models.dart';
 import 'package:masar_jordan/screens/governorate_screen.dart';
 import 'package:masar_jordan/screens/home_screen.dart';
@@ -18,6 +20,8 @@ import 'package:masar_jordan/widgets/place_row.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'fake_geolocator.dart';
+
 const _phone = Size(390, 844);
 const _smallPhone = Size(320, 568);
 const _tablet = Size(1024, 1366);
@@ -28,7 +32,9 @@ Future<SettingsController> _open(
   String? language,
   Size size = _phone,
   Map<String, Object> stored = const {},
+  FakeGeolocator? geolocator,
 }) async {
+  GeolocatorPlatform.instance = geolocator ?? FakeGeolocator();
   tester.view
     ..physicalSize = size
     ..devicePixelRatio = 1;
@@ -38,7 +44,7 @@ Future<SettingsController> _open(
   addTearDown(tester.view.reset);
   SharedPreferences.setMockInitialValues({'language': ?language, ...stored});
   final settings = await SettingsController.load();
-  await tester.pumpWidget(MasarApp(settings: settings));
+  await tester.pumpWidget(MasarApp(settings: settings, location: LocationController()));
   await tester.pumpAndSettle();
   return settings;
 }
@@ -116,7 +122,9 @@ void main() {
     expect(Directionality.of(tester.element(find.byType(CustomScrollView))), TextDirection.rtl);
 
     await tester.pumpWidget(const SizedBox());
-    await tester.pumpWidget(MasarApp(settings: await SettingsController.load()));
+    await tester.pumpWidget(
+      MasarApp(settings: await SettingsController.load(), location: LocationController()),
+    );
     await tester.pumpAndSettle();
     expect(find.byType(LanguageScreen), findsNothing);
     expect(find.byType(HomeScreen), findsOneWidget);
@@ -248,7 +256,103 @@ void main() {
   testWidgets('distance in miles', (tester) async {
     await _open(tester, language: 'en', stored: {'distanceUnit': 'miles'});
     await _push(tester, GovernorateScreen(governorate: irbid));
-    expect(find.text('56 mi'), findsOneWidget);
+    expect(find.text('42 mi'), findsOneWidget);
+  });
+
+  testWidgets('distance is measured from the user', (tester) async {
+    final geolocator = FakeGeolocator(permission: LocationPermission.denied);
+    await _open(tester, language: 'en', geolocator: geolocator);
+    expect(geolocator.requests, 0);
+    await _push(tester, GovernorateScreen(governorate: irbid));
+    expect(geolocator.requests, 1);
+    expect(find.text('From you (straight line)'), findsOneWidget);
+    expect(find.text('67 km'), findsOneWidget);
+  });
+
+  testWidgets('after a refusal, location is only asked for on a tap', (tester) async {
+    final geolocator = FakeGeolocator(
+      permission: LocationPermission.denied,
+      answer: LocationPermission.denied,
+    );
+    await _open(tester, language: 'en', geolocator: geolocator);
+    for (final governorate in governorates.take(3)) {
+      await _push(tester, GovernorateScreen(governorate: governorate));
+      expect(find.text('Show distance'), findsOneWidget);
+      await _pop(tester);
+    }
+    expect(geolocator.requests, 1);
+
+    await _push(tester, GovernorateScreen(governorate: irbid));
+    await tester.tap(find.text('Show distance'));
+    await tester.pumpAndSettle();
+    expect(geolocator.requests, 2);
+    expect(find.text('Allow the app to use your location to see the distance.'), findsOneWidget);
+
+    geolocator.answer = LocationPermission.whileInUse;
+    await tester.tap(find.text('Show distance'));
+    await tester.pumpAndSettle();
+    expect(find.text('67 km'), findsOneWidget);
+    expect(find.text('Show distance'), findsNothing);
+  });
+
+  testWidgets('says why there is no distance', (tester) async {
+    for (final (geolocator, message) in [
+      (FakeGeolocator(permission: LocationPermission.deniedForever), 'Location is blocked.'),
+      (FakeGeolocator(enabled: false), 'Location is turned off.'),
+      (FakeGeolocator(finds: false), 'Your location could not be found.'),
+    ]) {
+      await tester.pumpWidget(const SizedBox());
+      await _open(tester, language: 'en', geolocator: geolocator);
+      await _push(tester, GovernorateScreen(governorate: irbid));
+      await tester.tap(find.text('Show distance'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining(message), findsOneWidget);
+    }
+  });
+
+  testWidgets('hospital page', (tester) async {
+    final opened = _mockLauncher(tester);
+    await _open(tester, language: 'en');
+    final (hospital, jerash) = findPlace('jerash-government-hospital')!;
+    await _push(tester, PlaceScreen(place: hospital, governorate: jerash));
+    expect(find.text('Visit length'), findsNothing);
+    expect(find.text('Best time'), findsNothing);
+
+    await tester.tap(find.textContaining('02 634 0271'));
+    await tester.pumpAndSettle();
+    expect(opened.last, Uri(scheme: 'tel', path: '026340271'));
+    await tester.tap(find.text('Emergency: 911'));
+    await tester.pumpAndSettle();
+    expect(opened.last, Uri(scheme: 'tel', path: '911'));
+
+    // Its coordinates are approximate, so the maps app looks up the name.
+    await tester.tap(find.text('Open in maps'));
+    await tester.pumpAndSettle();
+    expect(opened.last.queryParameters['query'], contains(hospital.name.ar));
+  });
+
+  testWidgets('car rental offices show their phone number', (tester) async {
+    await _open(tester, language: 'en');
+    final (office, madaba) = findPlace('dead-sea-car-rental-madaba')!;
+    await _push(tester, PlacesScreen(governorate: madaba, initialCategory: office.category));
+    expect(find.text(office.name.en), findsOneWidget);
+    expect(find.textContaining('05 324 4100'), findsOneWidget);
+  });
+
+  testWidgets('governorate without a listed office offers a map search', (tester) async {
+    final opened = _mockLauncher(tester);
+    await _open(tester, language: 'en');
+    final ajloun = governorates.firstWhere((governorate) => governorate.id == 'ajloun');
+    await _push(tester, GovernorateScreen(governorate: ajloun));
+    await tester.ensureVisible(find.text('Car rental'));
+    await tester.pumpAndSettle();
+    expect(find.text('Search in maps'), findsOneWidget);
+    await tester.tap(find.text('Car rental'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Nothing is listed in Ajloun yet.'), findsOneWidget);
+    await tester.tap(find.widgetWithText(OutlinedButton, 'Search in maps'));
+    await tester.pumpAndSettle();
+    expect(opened.single.queryParameters['query'], 'Car rental in Ajloun, Jordan');
   });
 
   testWidgets('place without a photo', (tester) async {
@@ -383,7 +487,7 @@ void main() {
 
   testWidgets('category opens its own tab', (tester) async {
     await _open(tester, language: 'en');
-    const last = PlaceCategory.culture;
+    final last = PlaceCategory.values.last;
     await _push(tester, PlacesScreen(governorate: irbid, initialCategory: last));
     expect(find.text(irbid.placesIn(last).first.name.en), findsOneWidget);
   });
@@ -699,8 +803,10 @@ void main() {
             await check(GovernorateScreen(governorate: governorate));
             for (final category in PlaceCategory.values) {
               await check(PlacesScreen(governorate: governorate, initialCategory: category));
-              final place = governorate.placesIn(category).first;
-              await check(PlaceScreen(place: place, governorate: governorate));
+              final place = governorate.placesIn(category).firstOrNull;
+              if (place != null) {
+                await check(PlaceScreen(place: place, governorate: governorate));
+              }
             }
           }
         }, timeout: const Timeout(Duration(minutes: 5)));
@@ -728,11 +834,27 @@ void main() {
               PlacesScreen(governorate: governorate, initialCategory: PlaceCategory.tourist),
               PlaceScreen(place: governorate.places.first, governorate: governorate),
             ],
+            for (final category in PlaceCategory.values.where(
+              (category) => category.isService,
+            )) ...[
+              PlacesScreen(governorate: irbid, initialCategory: category),
+              PlaceScreen(place: irbid.placesIn(category).first, governorate: irbid),
+            ],
           ]) {
             await _push(tester, screen);
             await check();
             await _pop(tester);
           }
+          await tester.pumpWidget(const SizedBox());
+          await _open(
+            tester,
+            language: language,
+            stored: {'theme': theme},
+            geolocator: FakeGeolocator(enabled: false),
+          );
+          await _push(tester, GovernorateScreen(governorate: irbid));
+          expect(find.byIcon(Icons.my_location_rounded), findsOneWidget);
+          await check();
           semantics.dispose();
         });
       }

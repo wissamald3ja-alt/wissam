@@ -19,7 +19,8 @@ const amman = Governorate(
     ar: 'من آذار إلى أيار ومن أيلول إلى تشرين الثاني',
     en: 'March to May and September to November',
   ),
-  kmFromAmman: 0,
+  lat: 31.9552,
+  lng: 35.945,
   places: [
     Place(
       id: 'rainbow-street',
@@ -411,6 +412,76 @@ const amman = Governorate(
       maxHours: 1,
       lat: 31.8987,
       lng: 35.9738,
+    ),
+    Place.service(
+      id: 'jordan-university-hospital',
+      category: PlaceCategory.medical,
+      name: LocalText(ar: 'مستشفى الجامعة الأردنية', en: 'Jordan University Hospital'),
+      summary: LocalText(
+        ar: 'مستشفى تعليمي بجوار الجامعة الأردنية',
+        en: 'Teaching hospital beside the University of Jordan',
+      ),
+      about: LocalText(
+        ar: 'يقع المستشفى على شارع الملكة رانيا في شمال عمّان، وفيه قسم للطوارئ وعيادات اختصاص.',
+        en: 'The hospital is on Queen Rania Street in northern Amman. It has an emergency department and specialist clinics.',
+      ),
+      lat: 32.0069,
+      lng: 35.8745,
+    ),
+    Place.service(
+      id: 'al-bashir-hospital',
+      category: PlaceCategory.medical,
+      name: LocalText(ar: 'مستشفى البشير', en: 'Al-Bashir Hospital'),
+      summary: LocalText(
+        ar: 'مستشفى حكومي كبير في جبل الأشرفية',
+        en: 'Large government hospital on Jabal al-Ashrafiyeh',
+      ),
+      about: LocalText(
+        ar: 'مجمع من عدة مبانٍ في شرق عمّان، تديره وزارة الصحة، وفيه قسم للطوارئ.',
+        en: 'A complex of several buildings in eastern Amman, run by the Ministry of Health, with an emergency department.',
+      ),
+      lat: 31.9393,
+      lng: 35.9407,
+    ),
+    Place.service(
+      id: 'queen-alia-airport-car-rental',
+      category: PlaceCategory.carRental,
+      name: LocalText(
+        ar: 'مكاتب التأجير في مطار الملكة علياء',
+        en: 'Queen Alia Airport Rental Desks',
+      ),
+      summary: LocalText(
+        ar: 'تأجير سيارات من شركات عالمية ومحلية',
+        en: 'Car rental from international and local companies',
+      ),
+      about: LocalText(
+        ar: 'لأفيس وهيرتز وسيكست ويوروبكار وبدجت مكاتب في المطار، فيمكنك أن تستلم السيارة عند وصولك وتعيدها قبل السفر.',
+        en: 'Avis, Hertz, Sixt, Europcar and Budget all have desks at the airport, so you can pick up a car when you land and return it before you fly.',
+      ),
+      tip: LocalText(
+        ar: 'احجز قبل الوصول، وأحضر رخصة القيادة وجواز السفر وبطاقة ائتمان باسم السائق.',
+        en: "Book before you arrive, and bring your driving licence, passport and a credit card in the driver's name.",
+      ),
+      lat: 31.7226,
+      lng: 35.9862,
+    ),
+    Place.service(
+      id: 'sharif-nasser-street-car-rental',
+      category: PlaceCategory.carRental,
+      name: LocalText(
+        ar: 'مكاتب التأجير في شارع الشريف ناصر',
+        en: 'Sharif Nasser Street Rental Offices',
+      ),
+      summary: LocalText(
+        ar: 'مكاتب تأجير سيارات متجاورة في الرابية',
+        en: 'Car rental offices side by side in Rabieh',
+      ),
+      about: LocalText(
+        ar: 'في هذا الجزء من شارع الشريف ناصر بن جميل مكاتب لأفيس وإنتربرايز وناشونال وألامو وديسكاونت، فيسهل أن تقارن بينها مشيًا.',
+        en: 'Avis, Enterprise, National, Alamo and Discount have offices on this part of Al-Sharif Nasser bin Jamil Street, so you can compare them on foot.',
+      ),
+      lat: 31.9728,
+      lng: 35.8866,
     ),
   ],
 );

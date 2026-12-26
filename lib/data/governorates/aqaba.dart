@@ -13,7 +13,8 @@ const aqaba = Governorate(
     en: 'Jordan has 27 km of shore on the Red Sea and all of it is here. The coral is south of the city and the old quarter is around the castle. Inland, the governorate takes in Wadi Rum and Humayma as well as the dry valley of Wadi Araba.',
   ),
   bestSeason: LocalText(ar: 'من تشرين الأول إلى نيسان', en: 'October to April'),
-  kmFromAmman: 330,
+  lat: 29.5267,
+  lng: 35.0078,
   places: [
     Place(
       id: 'great-arab-revolt-square',
@@ -403,6 +404,63 @@ const aqaba = Governorate(
       lat: 29.5277,
       lng: 35.0024,
       hasPhoto: true,
+    ),
+    Place.service(
+      id: 'prince-hashim-military-hospital-aqaba',
+      category: PlaceCategory.medical,
+      name: LocalText(ar: 'مستشفى الأمير هاشم العسكري', en: 'Prince Hashim Military Hospital'),
+      summary: LocalText(ar: 'مستشفى عسكري في العقبة', en: 'Military hospital in Aqaba'),
+      about: LocalText(
+        ar: 'يحمل المستشفى اسم الأمير هاشم بن عبد الله الثاني، ويتبع للخدمات الطبية الملكية.',
+        en: 'The hospital is named after Prince Hashim bin Abdullah II and belongs to the Royal Medical Services.',
+      ),
+      lat: 29.5267,
+      lng: 35.0078,
+      approximate: true,
+    ),
+    Place.service(
+      id: 'aqaba-modern-hospital',
+      category: PlaceCategory.medical,
+      name: LocalText(ar: 'مستشفى العقبة الحديث', en: 'Aqaba Modern Hospital'),
+      summary: LocalText(ar: 'مستشفى خاص في شارع القدس', en: 'Private hospital on Al-Quds Street'),
+      about: LocalText(
+        ar: 'يقع المستشفى في الجزء الشمالي من مدينة العقبة، بعيدًا عن الفنادق المطلة على البحر.',
+        en: 'The hospital is in the northern part of Aqaba city, away from the seafront hotels.',
+      ),
+      lat: 29.5465,
+      lng: 35.0176,
+    ),
+    Place.service(
+      id: 'avis-aqaba',
+      category: PlaceCategory.carRental,
+      name: LocalText(ar: 'أفيس العقبة', en: 'Avis Aqaba'),
+      summary: LocalText(ar: 'تأجير سيارات في وسط المدينة', en: 'Car rental in the city centre'),
+      about: LocalText(
+        ar: 'المكتب في شارع الملك حسين، قريب من الشاطئ وفنادق وسط العقبة.',
+        en: 'The office is on King Hussein Street, close to the beach and the hotels of central Aqaba.',
+      ),
+      tip: LocalText(
+        ar: 'اتصل قبل أن تذهب، فقد يتغير العنوان أو الرقم.',
+        en: 'Call before you go. The address or number may have changed.',
+      ),
+      phone: '03 202 2883',
+      lat: 29.5258,
+      lng: 35.0019,
+    ),
+    Place.service(
+      id: 'nahda-street-car-rental-aqaba',
+      category: PlaceCategory.carRental,
+      name: LocalText(ar: 'مكاتب التأجير في شارع النهضة', en: 'Al-Nahda Street Rental Offices'),
+      summary: LocalText(
+        ar: 'تأجير سيارات من هيرتز وبدجت ودولار وثريفتي',
+        en: 'Car rental from Hertz, Budget, Dollar and Thrifty',
+      ),
+      about: LocalText(
+        ar: 'المكاتب متقاربة في شارع النهضة وعند تقاطعه مع شارع السعادة، فيسهل أن تقارن بينها مشيًا.',
+        en: 'The offices are close together on Al-Nahda Street and around its corner with As-Saada Street, so you can compare them on foot.',
+      ),
+      lat: 29.5308,
+      lng: 35.0033,
     ),
   ],
 );

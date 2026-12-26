@@ -443,7 +443,7 @@ const aqaba = Governorate(
         ar: 'اتصل قبل أن تذهب، فقد يتغير العنوان أو الرقم.',
         en: 'Call before you go. The address or number may have changed.',
       ),
-      phone: '03 202 2883',
+      phones: ['03 202 2883'],
       lat: 29.5258,
       lng: 35.0019,
     ),

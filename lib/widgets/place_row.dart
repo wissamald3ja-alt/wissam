@@ -31,7 +31,7 @@ class PlaceRow extends StatelessWidget {
       dimension: 104,
       child: PlaceThumbnail(place: place, governorate: governorate),
     );
-    final phone = place.phone;
+    final phone = place.phones.firstOrNull;
     final note = showGovernorate
         ? governorate.name.of(context)
         : place.visit(context) ?? (phone == null ? null : formatPhone(phone));

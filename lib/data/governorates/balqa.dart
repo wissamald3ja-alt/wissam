@@ -416,7 +416,7 @@ const balqa = Governorate(
         ar: 'اتصل قبل أن تذهب، فقد يتغير العنوان أو الرقم.',
         en: 'Call before you go. The address or number may have changed.',
       ),
-      phone: '05 358 2555',
+      phones: ['05 358 2555'],
       lat: 31.874,
       lng: 35.548,
       approximate: true,

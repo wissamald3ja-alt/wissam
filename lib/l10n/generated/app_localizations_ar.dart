@@ -129,6 +129,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get bestTime => 'أفضل وقت';
 
   @override
+  String get address => 'العنوان';
+
+  @override
+  String get openingHours => 'أوقات الدوام';
+
+  @override
   String get visitLength => 'مدة الزيارة';
 
   @override

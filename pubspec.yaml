@@ -17,6 +17,7 @@ dependencies:
   intl: any
   material_ui: ^1.14.0
   shared_preferences: ^2.5.0
+  supabase_flutter: ^2.18.0
   url_launcher: ^6.3.0
 
 dev_dependencies:

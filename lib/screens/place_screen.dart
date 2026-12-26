@@ -35,6 +35,9 @@ class PlaceScreen extends StatelessWidget {
     final governorateName = governorate.name.of(context);
     final photo = place.photo;
     final credit = photoCreditFor(photo);
+    final about = place.about.of(context);
+    final address = place.address;
+    final hours = place.hours;
     final tip = place.tip;
     return Scaffold(
       body: CustomScrollView(
@@ -103,7 +106,7 @@ class PlaceScreen extends StatelessWidget {
                       Text(place.category.title(l10n), style: text.bodySmall),
                       const SizedBox(height: 20),
                     ],
-                    Text(place.about.of(context), style: text.bodyLarge),
+                    if (about.isNotEmpty) Text(about, style: text.bodyLarge),
                     if ((place.visit(context), place.season) case (
                       final visit?,
                       final season?,
@@ -118,8 +121,20 @@ class PlaceScreen extends StatelessWidget {
                         ],
                       ),
                     ],
+                    if (address != null || hours != null) ...[
+                      const SizedBox(height: 24),
+                      Wrap(
+                        spacing: 36,
+                        runSpacing: 16,
+                        children: [
+                          if (address != null) Fact(label: l10n.address, value: address),
+                          if (hours != null)
+                            Fact(label: l10n.openingHours, value: hours.of(context)),
+                        ],
+                      ),
+                    ],
                     for (final number in [
-                      ?place.phone,
+                      ...place.phones,
                       if (place.category == PlaceCategory.medical) emergencyNumber,
                     ])
                       Padding(padding: const EdgeInsets.only(top: 16), child: _CallButton(number)),

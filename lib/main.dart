@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'app.dart';
+import 'data/catalog_controller.dart';
 import 'location/location_controller.dart';
 import 'settings/settings_controller.dart';
 
@@ -12,5 +13,7 @@ Future<void> main() async {
     final license = await rootBundle.loadString('assets/fonts/OFL.txt');
     yield LicenseEntryWithLineBreaks(['Readex Pro'], license);
   });
-  runApp(MasarApp(settings: await SettingsController.load(), location: LocationController()));
+  final settings = await SettingsController.load();
+  final catalog = CatalogController()..load().ignore();
+  runApp(MasarApp(settings: settings, location: LocationController(), catalog: catalog));
 }

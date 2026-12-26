@@ -373,7 +373,7 @@ const jerash = Governorate(
         ar: 'الشوارع حول المدخل وقسم الطوارئ مزدحمة في العادة، فاترك وقتًا إضافيًا للوصول.',
         en: 'The streets around the entrance and the emergency department are often jammed, so allow extra time.',
       ),
-      phone: '02 634 0271',
+      phones: ['02 634 0271'],
       lat: 32.2747,
       lng: 35.8961,
       approximate: true,

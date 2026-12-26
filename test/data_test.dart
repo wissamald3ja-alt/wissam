@@ -19,7 +19,7 @@ void main() {
   test('has 12 governorates, 4 per region', () {
     expect(governorates.map((g) => g.id).toSet(), hasLength(12));
     for (final region in Region.values) {
-      expect(governoratesIn(region), hasLength(4), reason: region.name);
+      expect(governorates.where((g) => g.region == region), hasLength(4), reason: region.name);
     }
   });
 
@@ -88,7 +88,7 @@ void main() {
 
   test('phone numbers can be dialled', () {
     for (final (place, _) in places) {
-      if (place.phone case final phone?) {
+      for (final phone in place.phones) {
         expect(phone, matches(RegExp(r'^0\d{1,2} \d{3} \d{4}$')), reason: place.id);
       }
     }
@@ -152,7 +152,9 @@ void main() {
   });
 
   group('search', () {
-    List<String> ids(String query) => [for (final (place, _) in searchPlaces(query)) place.id];
+    List<String> ids(String query) => [
+      for (final (place, _) in bundledPlaces.search(query)) place.id,
+    ];
 
     test('finds places in both languages', () {
       for (final (place, _) in places) {

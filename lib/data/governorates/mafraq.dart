@@ -390,7 +390,7 @@ const mafraq = Governorate(
         ar: 'اتصل قبل أن تذهب، فقد يتغير العنوان أو الرقم.',
         en: 'Call before you go. The address or number may have changed.',
       ),
-      phone: '02 623 3533',
+      phones: ['02 623 3533'],
       lat: 32.3429,
       lng: 36.208,
       approximate: true,

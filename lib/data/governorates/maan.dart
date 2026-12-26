@@ -482,7 +482,7 @@ const maan = Governorate(
         ar: 'اتصل قبل أن تذهب، فقد يتغير العنوان أو الرقم.',
         en: 'Call before you go. The address or number may have changed.',
       ),
-      phone: '079 965 6666',
+      phones: ['079 965 6666'],
       lat: 30.3217,
       lng: 35.4801,
       approximate: true,

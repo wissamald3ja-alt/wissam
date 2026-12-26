@@ -2,7 +2,7 @@ import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
 
-import '../data/governorates.dart';
+import '../data/catalog_controller.dart';
 import '../l10n/formats.dart';
 import '../models/models.dart';
 import '../theme/app_theme.dart';
@@ -200,7 +200,7 @@ class _SearchResults extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
-    final results = searchPlaces(query);
+    final results = Catalog.of(context).searchPlaces(query);
     if (results.isEmpty) {
       return SliverToBoxAdapter(
         child: PageWidth(

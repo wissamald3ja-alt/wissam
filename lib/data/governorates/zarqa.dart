@@ -359,7 +359,7 @@ const zarqa = Governorate(
         ar: 'اتصل قبل أن تذهب، فقد يتغير العنوان أو الرقم.',
         en: 'Call before you go. The address or number may have changed.',
       ),
-      phone: '05 386 0507',
+      phones: ['05 386 0507'],
       lat: 32.0881,
       lng: 36.0964,
       approximate: true,

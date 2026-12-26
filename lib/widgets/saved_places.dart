@@ -1,7 +1,7 @@
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../data/governorates.dart';
+import '../data/catalog_controller.dart';
 import '../l10n/formats.dart';
 import '../models/models.dart';
 import '../screens/place_screen.dart';
@@ -14,7 +14,8 @@ class SavedPlaces extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final saved = [for (final id in Settings.of(context).savedPlaces) ?findPlace(id)];
+    final catalog = Catalog.of(context);
+    final saved = [for (final id in Settings.of(context).savedPlaces) ?catalog.findPlace(id)];
     if (saved.isEmpty) return const SizedBox.shrink();
     return PageWidth(
       child: Padding(

@@ -64,6 +64,19 @@ class Governorate {
 
   String get photo => 'assets/photos/$id.jpg';
 
+  Governorate withPlaces(List<Place> places) => Governorate(
+    id: id,
+    region: region,
+    tone: tone,
+    name: name,
+    tagline: tagline,
+    about: about,
+    bestSeason: bestSeason,
+    lat: lat,
+    lng: lng,
+    places: places,
+  );
+
   List<Place> placesIn(PlaceCategory category) => [
     for (final place in places)
       if (place.category == category) place,
@@ -85,7 +98,9 @@ class Place {
     required this.lng,
     this.approximate = false,
     this.hasPhoto = false,
-  }) : phone = null;
+  }) : address = null,
+       hours = null,
+       phones = const [];
 
   /// A hospital or a car rental office. These have no season or visit length.
   const Place.service({
@@ -95,7 +110,9 @@ class Place {
     required this.summary,
     required this.about,
     this.tip,
-    this.phone,
+    this.address,
+    this.hours,
+    this.phones = const [],
     required this.lat,
     required this.lng,
     this.approximate = false,
@@ -108,6 +125,8 @@ class Place {
   final PlaceCategory category;
   final LocalText name;
   final LocalText summary;
+
+  /// Empty for services that have no description in the language.
   final LocalText about;
   final LocalText? tip;
 
@@ -118,8 +137,13 @@ class Place {
   final double? minHours;
   final double? maxHours;
 
+  /// In Arabic. Only for services, like [hours] and [phones].
+  final String? address;
+
+  final LocalText? hours;
+
   /// As dialled inside Jordan, with spaces: '05 324 4100'.
-  final String? phone;
+  final List<String> phones;
 
   final double lat;
   final double lng;

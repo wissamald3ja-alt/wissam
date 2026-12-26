@@ -1,12 +1,12 @@
 # Masar Jordan
 
-Tourist guide to the 12 governorates of Jordan in Arabic and English. All content is bundled, so the Android and iOS apps work offline. The web build needs a connection.
+Tourist guide to the 12 governorates of Jordan in Arabic and English. The Android and iOS apps work offline. The web build needs a connection.
 
 Each governorate shows how far it is from the user in a straight line. The position comes from the device. The app does not store it or send it anywhere. On the web, browsers only share it with `https` sites and `localhost`.
 
 ## Setup
 
-Requires Flutter 3.50 or newer.
+Requires Flutter 3.50 or newer. Paste the project's publishable key into `lib/data/supabase_config.dart`.
 
 ```
 flutter pub get
@@ -19,7 +19,9 @@ Run the tests with `flutter test`.
 
 Places are in `lib/data/governorates`, one file per governorate. After editing the `.arb` files in `lib/l10n`, run `flutter gen-l10n`.
 
-Hospitals and car rental offices use `Place.service`, which has a phone number instead of a season and visit length. Where `approximate` is set, the maps button searches for the name instead of the coordinates. A category without an office in a governorate shows a map search.
+Hospitals and car rental offices come from the `medical_centers` and `car_rentals` tables in Supabase. The app keeps the last download for offline use. The services in `lib/data/governorates` show until the first download, and afterwards where a table has no car rental office or no hospital for a governorate.
+
+Bundled services use `Place.service`, which has phone numbers instead of a season and visit length. Where `approximate` is set, the maps button searches for the name instead of the coordinates. A category without an office in a governorate shows a map search.
 
 To add a photo to a place, save it as `assets/photos/places/<place id>.jpg`, set `hasPhoto: true` on the place and add a credit in `lib/data/photo_credits.dart`.
 

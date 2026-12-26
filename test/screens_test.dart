@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:geolocator/geolocator.dart' show GeolocatorPlatform, LocationPermission;
 import 'package:masar_jordan/app.dart';
+import 'package:masar_jordan/data/catalog_controller.dart';
 import 'package:masar_jordan/data/governorates.dart';
 import 'package:masar_jordan/data/photo_credits.dart';
 import 'package:masar_jordan/l10n/formats.dart';
@@ -21,6 +22,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'fake_geolocator.dart';
+import 'service_rows.dart';
 
 const _phone = Size(390, 844);
 const _smallPhone = Size(320, 568);
@@ -33,6 +35,7 @@ Future<SettingsController> _open(
   Size size = _phone,
   Map<String, Object> stored = const {},
   FakeGeolocator? geolocator,
+  CatalogController? catalog,
 }) async {
   GeolocatorPlatform.instance = geolocator ?? FakeGeolocator();
   tester.view
@@ -44,7 +47,13 @@ Future<SettingsController> _open(
   addTearDown(tester.view.reset);
   SharedPreferences.setMockInitialValues({'language': ?language, ...stored});
   final settings = await SettingsController.load();
-  await tester.pumpWidget(MasarApp(settings: settings, location: LocationController()));
+  await tester.pumpWidget(
+    MasarApp(
+      settings: settings,
+      location: LocationController(),
+      catalog: catalog ?? CatalogController(),
+    ),
+  );
   await tester.pumpAndSettle();
   return settings;
 }
@@ -123,7 +132,11 @@ void main() {
 
     await tester.pumpWidget(const SizedBox());
     await tester.pumpWidget(
-      MasarApp(settings: await SettingsController.load(), location: LocationController()),
+      MasarApp(
+        settings: await SettingsController.load(),
+        location: LocationController(),
+        catalog: CatalogController(),
+      ),
     );
     await tester.pumpAndSettle();
     expect(find.byType(LanguageScreen), findsNothing);
@@ -313,7 +326,7 @@ void main() {
   testWidgets('hospital page', (tester) async {
     final opened = _mockLauncher(tester);
     await _open(tester, language: 'en');
-    final (hospital, jerash) = findPlace('jerash-government-hospital')!;
+    final (hospital, jerash) = bundledPlaces.find('jerash-government-hospital')!;
     await _push(tester, PlaceScreen(place: hospital, governorate: jerash));
     expect(find.text('Visit length'), findsNothing);
     expect(find.text('Best time'), findsNothing);
@@ -333,10 +346,39 @@ void main() {
 
   testWidgets('car rental offices show their phone number', (tester) async {
     await _open(tester, language: 'en');
-    final (office, madaba) = findPlace('dead-sea-car-rental-madaba')!;
+    final (office, madaba) = bundledPlaces.find('dead-sea-car-rental-madaba')!;
     await _push(tester, PlacesScreen(governorate: madaba, initialCategory: office.category));
     expect(find.text(office.name.en), findsOneWidget);
     expect(find.textContaining('05 324 4100'), findsOneWidget);
+  });
+
+  testWidgets('services from Supabase appear on open screens', (tester) async {
+    final catalog = CatalogController(fetch: () async => serviceRows);
+    await _open(tester, language: 'ar', catalog: catalog);
+    final jerash = governorates.firstWhere((governorate) => governorate.id == 'jerash');
+    await _push(
+      tester,
+      PlacesScreen(governorate: jerash, initialCategory: PlaceCategory.carRental),
+    );
+    expect(find.byType(PlaceRow), findsNothing);
+
+    await catalog.load();
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('جرش لتأجير السيارات'));
+    await tester.pumpAndSettle();
+    expect(find.text('العنوان'), findsOneWidget);
+    expect(find.textContaining('077 735 6958'), findsOneWidget);
+  });
+
+  testWidgets('services without a description or English name', (tester) async {
+    final catalog = CatalogController(fetch: () async => serviceRows);
+    await _open(tester, language: 'en', catalog: catalog);
+    await catalog.load();
+    final (pharmacy, aqaba) = catalog.findPlace('medical-center-5')!;
+    await _push(tester, PlaceScreen(place: pharmacy, governorate: aqaba));
+    expect(find.text(pharmacy.name.ar), findsOneWidget);
+    expect(find.text('Open 24 hours'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('governorate without a listed office offers a map search', (tester) async {
@@ -357,7 +399,7 @@ void main() {
 
   testWidgets('place without a photo', (tester) async {
     final settings = await _open(tester, language: 'en');
-    final (place, governorate) = findPlace('little-petra')!;
+    final (place, governorate) = bundledPlaces.find('little-petra')!;
     await _push(tester, PlaceScreen(place: place, governorate: governorate));
     final semantics = tester.ensureSemantics();
     expect(tester.getSemantics(find.text(place.name.en)), isSemantics(namesRoute: true));
@@ -411,7 +453,7 @@ void main() {
     const size = Size(360, 395);
     await _open(tester, language: 'en', size: size);
     expect(tester.getBottomLeft(find.byType(TextField)).dy, lessThan(size.height - 40));
-    final (petra, maan) = findPlace('petra')!;
+    final (petra, maan) = bundledPlaces.find('petra')!;
     await _push(tester, PlaceScreen(place: petra, governorate: maan));
     final about = tester.getTopLeft(find.text(petra.about.en)).dy;
     expect(about, lessThan(tester.getTopLeft(find.text('Open in maps')).dy - 20));
@@ -419,7 +461,7 @@ void main() {
 
     tester.platformDispatcher.textScaleFactorTestValue = 1.5;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-    final (mosque, amman) = findPlace('grand-husseini-mosque')!;
+    final (mosque, amman) = bundledPlaces.find('grand-husseini-mosque')!;
     await _push(tester, PlaceScreen(place: mosque, governorate: amman));
     expect(tester.getTopLeft(find.text(mosque.name.en).first).dy, greaterThan(50));
   });

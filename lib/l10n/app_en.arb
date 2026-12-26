@@ -35,6 +35,8 @@
   "locationOff": "Location is turned off. Turn it on and try again.",
   "locationFailed": "Your location could not be found. Try again.",
   "bestTime": "Best time",
+  "address": "Address",
+  "openingHours": "Opening hours",
   "visitLength": "Visit length",
   "kilometres": "{value} km",
   "@kilometres": {"placeholders": {"value": {"type": "int"}}},

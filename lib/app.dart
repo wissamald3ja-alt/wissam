@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'data/catalog_controller.dart';
 import 'l10n/formats.dart';
 import 'location/location_controller.dart';
 import 'screens/home_screen.dart';
@@ -11,38 +12,47 @@ import 'theme/app_theme.dart';
 const appVersion = '1.0.0';
 
 class MasarApp extends StatelessWidget {
-  const MasarApp({super.key, required this.settings, required this.location});
+  const MasarApp({
+    super.key,
+    required this.settings,
+    required this.location,
+    required this.catalog,
+  });
 
   final SettingsController settings;
   final LocationController location;
+  final CatalogController catalog;
 
   @override
   Widget build(BuildContext context) => Settings(
     controller: settings,
     child: UserLocation(
       controller: location,
-      child: Builder(
-        builder: (context) {
-          final settings = Settings.of(context);
-          final arabic = settings.locale?.languageCode == 'ar';
-          final reduceMotion = settings.reduceMotion;
-          return MaterialApp(
-            onGenerateTitle: (context) => context.l10n.appName,
-            debugShowCheckedModeBanner: false,
-            locale: settings.locale,
-            supportedLocales: AppLocalizations.supportedLocales,
-            localizationsDelegates: const [
-              AppLocalizations.delegate,
-              ...GlobalMaterialLocalizations.delegates,
-            ],
-            theme: AppTheme.light(arabic: arabic, reduceMotion: reduceMotion),
-            darkTheme: AppTheme.dark(arabic: arabic, reduceMotion: reduceMotion),
-            themeMode: settings.themeMode,
-            themeAnimationDuration: reduceMotion ? Duration.zero : kThemeAnimationDuration,
-            builder: (context, child) => _DisplaySettings(child: child!),
-            home: const _FirstScreen(),
-          );
-        },
+      child: Catalog(
+        controller: catalog,
+        child: Builder(
+          builder: (context) {
+            final settings = Settings.of(context);
+            final arabic = settings.locale?.languageCode == 'ar';
+            final reduceMotion = settings.reduceMotion;
+            return MaterialApp(
+              onGenerateTitle: (context) => context.l10n.appName,
+              debugShowCheckedModeBanner: false,
+              locale: settings.locale,
+              supportedLocales: AppLocalizations.supportedLocales,
+              localizationsDelegates: const [
+                AppLocalizations.delegate,
+                ...GlobalMaterialLocalizations.delegates,
+              ],
+              theme: AppTheme.light(arabic: arabic, reduceMotion: reduceMotion),
+              darkTheme: AppTheme.dark(arabic: arabic, reduceMotion: reduceMotion),
+              themeMode: settings.themeMode,
+              themeAnimationDuration: reduceMotion ? Duration.zero : kThemeAnimationDuration,
+              builder: (context, child) => _DisplaySettings(child: child!),
+              home: const _FirstScreen(),
+            );
+          },
+        ),
       ),
     ),
   );

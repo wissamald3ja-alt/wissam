@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../data/catalog_controller.dart';
 import '../l10n/formats.dart';
 import '../models/models.dart';
 import '../theme/app_theme.dart';
@@ -19,6 +20,8 @@ class GovernorateScreen extends StatelessWidget {
   Widget build(BuildContext context) => TonedTheme(tone: governorate.tone, builder: _build);
 
   Widget _build(BuildContext context) {
+    // Services may load while the screen is open.
+    final governorate = Catalog.of(context).governorate(this.governorate.id);
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final text = theme.textTheme;

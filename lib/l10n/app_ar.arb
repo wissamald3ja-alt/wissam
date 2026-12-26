@@ -30,6 +30,8 @@
   "locationOff": "خدمة الموقع مغلقة. شغّلها ثم حاول من جديد.",
   "locationFailed": "تعذّر تحديد موقعك. حاول من جديد.",
   "bestTime": "أفضل وقت",
+  "address": "العنوان",
+  "openingHours": "أوقات الدوام",
   "visitLength": "مدة الزيارة",
   "kilometres": "{value} كم",
   "miles": "{value} ميل",

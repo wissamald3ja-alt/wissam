@@ -439,7 +439,7 @@ const madaba = Governorate(
         ar: 'اتصل قبل أن تذهب، فقد يتغير العنوان أو الرقم.',
         en: 'Call before you go. The address or number may have changed.',
       ),
-      phone: '05 324 4100',
+      phones: ['05 324 4100'],
       lat: 31.7165,
       lng: 35.7971,
       approximate: true,

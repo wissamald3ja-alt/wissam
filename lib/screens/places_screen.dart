@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../data/catalog_controller.dart';
 import '../l10n/formats.dart';
 import '../links.dart';
 import '../models/models.dart';
@@ -17,51 +18,57 @@ class PlacesScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) => TonedTheme(tone: governorate.tone, builder: _build);
 
-  Widget _build(BuildContext context) => DefaultTabController(
-    length: PlaceCategory.values.length,
-    initialIndex: initialCategory.index,
-    animationDuration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : kTabScrollDuration,
-    child: Scaffold(
-      appBar: AppBar(
-        title: Text(governorate.name.of(context)),
-        bottom: TabBar(
-          isScrollable: true,
-          tabAlignment: TabAlignment.start,
-          padding: const EdgeInsets.symmetric(horizontal: 8),
-          labelPadding: const EdgeInsets.symmetric(horizontal: 12),
-          tabs: [
-            for (final category in PlaceCategory.values)
-              Tab(
-                height: 48,
-                child: Row(
-                  spacing: 8,
-                  children: [Icon(category.icon, size: 20), Text(category.title(context.l10n))],
+  Widget _build(BuildContext context) {
+    // Services may load while the screen is open.
+    final governorate = Catalog.of(context).governorate(this.governorate.id);
+    return DefaultTabController(
+      length: PlaceCategory.values.length,
+      initialIndex: initialCategory.index,
+      animationDuration: MediaQuery.disableAnimationsOf(context)
+          ? Duration.zero
+          : kTabScrollDuration,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(governorate.name.of(context)),
+          bottom: TabBar(
+            isScrollable: true,
+            tabAlignment: TabAlignment.start,
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            labelPadding: const EdgeInsets.symmetric(horizontal: 12),
+            tabs: [
+              for (final category in PlaceCategory.values)
+                Tab(
+                  height: 48,
+                  child: Row(
+                    spacing: 8,
+                    children: [Icon(category.icon, size: 20), Text(category.title(context.l10n))],
+                  ),
                 ),
+            ],
+          ),
+        ),
+        body: TabBarView(
+          children: [
+            for (final category in PlaceCategory.values)
+              ListView(
+                key: PageStorageKey(category),
+                padding: EdgeInsets.fromLTRB(10, 12, 10, 24 + MediaQuery.paddingOf(context).bottom),
+                children: [
+                  for (final place in governorate.placesIn(category))
+                    PageWidth(
+                      child: PlaceRow(place: place, governorate: governorate),
+                    ),
+                  if (category.isService)
+                    PageWidth(
+                      child: _MapSearch(category: category, governorate: governorate),
+                    ),
+                ],
               ),
           ],
         ),
       ),
-      body: TabBarView(
-        children: [
-          for (final category in PlaceCategory.values)
-            ListView(
-              key: PageStorageKey(category),
-              padding: EdgeInsets.fromLTRB(10, 12, 10, 24 + MediaQuery.paddingOf(context).bottom),
-              children: [
-                for (final place in governorate.placesIn(category))
-                  PageWidth(
-                    child: PlaceRow(place: place, governorate: governorate),
-                  ),
-                if (category.isService)
-                  PageWidth(
-                    child: _MapSearch(category: category, governorate: governorate),
-                  ),
-              ],
-            ),
-        ],
-      ),
-    ),
-  );
+    );
+  }
 }
 
 /// Services open, close and move, so the maps app may know of more.

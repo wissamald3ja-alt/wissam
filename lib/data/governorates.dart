@@ -27,54 +27,57 @@ const governorates = <Governorate>[
   aqaba,
 ];
 
-List<Governorate> governoratesIn(Region region) => [
-  for (final governorate in governorates)
-    if (governorate.region == region) governorate,
-];
-
 typedef PlaceEntry = (Place, Governorate);
 
-final Map<String, PlaceEntry> _placesById = {
-  for (final governorate in governorates)
-    for (final place in governorate.places) place.id: (place, governorate),
-};
+final bundledPlaces = PlaceIndex(governorates);
 
-/// Null if the place was removed from the app after it was saved.
-PlaceEntry? findPlace(String id) => _placesById[id];
+/// Finds places by id and by name.
+class PlaceIndex {
+  PlaceIndex(List<Governorate> governorates)
+    : _byId = {
+        for (final governorate in governorates)
+          for (final place in governorate.places) place.id: (place, governorate),
+      };
 
-final _searchIndex = [
-  for (final entry in _placesById.values)
-    (
-      entry: entry,
-      names: _normalised(entry.$1.name),
-      other: [..._normalised(entry.$1.summary), ..._normalised(entry.$2.name)],
-    ),
-];
+  final Map<String, PlaceEntry> _byId;
 
-List<String> _normalised(LocalText text) => [normalise(text.en), normalise(text.ar)];
+  late final _texts = [
+    for (final entry in _byId.values)
+      (
+        entry: entry,
+        names: _normalised(entry.$1.name),
+        other: [..._normalised(entry.$1.summary), ..._normalised(entry.$2.name)],
+      ),
+  ];
 
-/// Best matches first.
-List<PlaceEntry> searchPlaces(String query) {
-  var wanted = normalise(query).replaceFirst(RegExp(r'^محافظه | governorate$'), '');
-  if (wanted == 'العاصمه' || wanted == 'العاصمه عمان') wanted = 'عمان';
-  if (wanted.isEmpty) return const [];
-  final words = wanted.split(' ');
-  bool haveAll(List<String> texts) =>
-      words.every((word) => texts.any((text) => text.contains(word)));
-  final ranked = [for (var i = 0; i < 7; i++) <PlaceEntry>[]];
-  for (final (:entry, :names, :other) in _searchIndex) {
-    final rank = [
-      names.contains(wanted),
-      names.any((name) => ' $name '.contains(' $wanted ')),
-      names.any((name) => name.startsWith(wanted)),
-      names.any((name) => name.contains(wanted)),
-      haveAll(names),
-      other.any((text) => text.contains(wanted)),
-      haveAll([...names, ...other]),
-    ].indexOf(true);
-    if (rank >= 0) ranked[rank].add(entry);
+  static List<String> _normalised(LocalText text) => [normalise(text.en), normalise(text.ar)];
+
+  /// Null if the place was removed from the app after it was saved.
+  PlaceEntry? find(String id) => _byId[id];
+
+  /// Best matches first.
+  List<PlaceEntry> search(String query) {
+    var wanted = normalise(query).replaceFirst(RegExp(r'^محافظه | governorate$'), '');
+    if (wanted == 'العاصمه' || wanted == 'العاصمه عمان') wanted = 'عمان';
+    if (wanted.isEmpty) return const [];
+    final words = wanted.split(' ');
+    bool haveAll(List<String> texts) =>
+        words.every((word) => texts.any((text) => text.contains(word)));
+    final ranked = [for (var i = 0; i < 7; i++) <PlaceEntry>[]];
+    for (final (:entry, :names, :other) in _texts) {
+      final rank = [
+        names.contains(wanted),
+        names.any((name) => ' $name '.contains(' $wanted ')),
+        names.any((name) => name.startsWith(wanted)),
+        names.any((name) => name.contains(wanted)),
+        haveAll(names),
+        other.any((text) => text.contains(wanted)),
+        haveAll([...names, ...other]),
+      ].indexOf(true);
+      if (rank >= 0) ranked[rank].add(entry);
+    }
+    return ranked.expand((entries) => entries).toList();
   }
-  return ranked.expand((entries) => entries).toList();
 }
 
 /// Other English spellings of names used in the app.

@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
-import '../data/governorates.dart';
+import '../data/catalog_controller.dart';
 import '../l10n/formats.dart';
 import '../links.dart';
 import '../settings/settings_controller.dart';
@@ -16,7 +16,8 @@ class SettingsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final settings = Settings.of(context);
-    final savedCount = settings.savedPlaces.where((id) => findPlace(id) != null).length;
+    final catalog = Catalog.of(context);
+    final savedCount = settings.savedPlaces.where((id) => catalog.findPlace(id) != null).length;
     final hasAppleMaps =
         defaultTargetPlatform == TargetPlatform.iOS ||
         defaultTargetPlatform == TargetPlatform.macOS;

@@ -437,7 +437,7 @@ const irbid = Governorate(
         ar: 'اتصل قبل أن تذهب، فقد يتغير العنوان أو الرقم.',
         en: 'Call before you go. The address or number may have changed.',
       ),
-      phone: '02 738 4102',
+      phones: ['02 738 4102'],
       lat: 32.5556,
       lng: 35.85,
       approximate: true,

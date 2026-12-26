@@ -124,6 +124,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bestTime => 'Best time';
 
   @override
+  String get address => 'Address';
+
+  @override
+  String get openingHours => 'Opening hours';
+
+  @override
   String get visitLength => 'Visit length';
 
   @override

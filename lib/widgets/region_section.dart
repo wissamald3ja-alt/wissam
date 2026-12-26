@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../data/governorates.dart';
+import '../data/catalog_controller.dart';
 import '../l10n/formats.dart';
 import '../models/models.dart';
 import '../screens/governorate_screen.dart';
@@ -16,7 +16,7 @@ class RegionSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final members = governoratesIn(region);
+    final members = Catalog.of(context).governoratesIn(region);
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 32, 20, 0),
       child: Column(

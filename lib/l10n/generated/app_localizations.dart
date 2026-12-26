@@ -267,6 +267,18 @@ abstract class AppLocalizations {
   /// **'Best time'**
   String get bestTime;
 
+  /// No description provided for @address.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get address;
+
+  /// No description provided for @openingHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening hours'**
+  String get openingHours;
+
   /// No description provided for @visitLength.
   ///
   /// In en, this message translates to:

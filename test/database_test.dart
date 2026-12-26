@@ -3,19 +3,33 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:masar_jordan/data/catalog_controller.dart';
 import 'package:masar_jordan/data/governorates.dart';
-import 'package:masar_jordan/data/services.dart';
+import 'package:masar_jordan/data/database.dart';
 import 'package:masar_jordan/models/models.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'service_rows.dart';
+import 'database_rows.dart';
 
 void main() {
   Governorate loaded(String id) =>
-      withServices(governorates.firstWhere((governorate) => governorate.id == id), serviceRows);
+      withRows(governorates.firstWhere((governorate) => governorate.id == id), databaseRows);
 
   List<String> idsIn(String governorate, PlaceCategory category) => [
     for (final place in loaded(governorate).placesIn(category)) place.id,
   ];
+
+  test('governorates take their name and position from the rows', () {
+    final tafilah = loaded('tafilah');
+    expect(tafilah.name.en, 'Tafila');
+    expect((tafilah.lat, tafilah.lng), (30.833806, 35.616051));
+    final madaba = governorates.firstWhere((governorate) => governorate.id == 'madaba');
+    expect(loaded('madaba').name.en, madaba.name.en);
+    expect((loaded('madaba').lat, loaded('madaba').lng), (madaba.lat, madaba.lng));
+  });
+
+  test('downloads without the governorates table are read', () {
+    final irbid = withRows(governorates.first, {...databaseRows}..remove('governorates'));
+    expect(irbid.name.en, 'Irbid');
+  });
 
   test('rows are read', () {
     final office = loaded('jerash').placesIn(PlaceCategory.carRental).single;
@@ -67,7 +81,7 @@ void main() {
     setUp(() => SharedPreferences.setMockInitialValues({}));
 
     test('finds loaded services and keeps replaced ones for saved places', () async {
-      final catalog = CatalogController(fetch: () async => serviceRows);
+      final catalog = CatalogController(fetch: () async => databaseRows);
       await catalog.load();
       expect(catalog.findPlace('car-rental-2')?.$2.id, 'jerash');
       expect(catalog.findPlace('avis-aqaba'), isNotNull);
@@ -76,7 +90,7 @@ void main() {
     });
 
     test('shows the last download without a connection', () async {
-      await CatalogController(fetch: () async => serviceRows).load();
+      await CatalogController(fetch: () async => databaseRows).load();
       final offline = CatalogController(fetch: () => throw Exception('No connection'));
       await offline.load();
       expect(offline.findPlace('car-rental-2'), isNotNull);
@@ -92,7 +106,7 @@ void main() {
       SharedPreferences.setMockInitialValues({
         'services': jsonEncode([1]),
       });
-      final catalog = CatalogController(fetch: () async => serviceRows);
+      final catalog = CatalogController(fetch: () async => databaseRows);
       await catalog.load();
       expect(catalog.findPlace('car-rental-2'), isNotNull);
     });

@@ -1,5 +1,15 @@
 /// Rows as Supabase returns them.
-const serviceRows = {
+const databaseRows = {
+  'governorates': [
+    {
+      'governorate_id': 10,
+      'code': 'AT',
+      'name_ar': 'الطفيلة',
+      'name_en': 'Tafila',
+      'center_lat': 30.833806,
+      'center_lng': 35.616051,
+    },
+  ],
   'car_rentals': [
     {
       'car_rental_id': 1,

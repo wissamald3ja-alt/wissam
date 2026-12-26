@@ -4,20 +4,20 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/models.dart';
+import 'database.dart';
 import 'governorates.dart' as bundled;
 import 'governorates.dart' show PlaceEntry, PlaceIndex;
-import 'services.dart';
 
 /// The governorates and places on show.
 ///
-/// Starts with the bundled ones, then takes hospitals and car rental offices from Supabase. The last
-/// download is kept for when there is no connection.
+/// Starts with the bundled ones, then loads the rows in Supabase over them. The last download is kept
+/// for when there is no connection.
 class CatalogController extends ChangeNotifier {
-  CatalogController({this._fetch = fetchServices});
+  CatalogController({this._fetch = fetchRows});
 
   static const _stored = 'services';
 
-  final Future<ServiceRows> Function() _fetch;
+  final Future<DatabaseRows> Function() _fetch;
 
   List<Governorate> _governorates = bundled.governorates;
   PlaceIndex _index = bundled.bundledPlaces;
@@ -27,7 +27,7 @@ class CatalogController extends ChangeNotifier {
     try {
       prefs = await SharedPreferences.getInstance();
       if (prefs.getString(_stored) case final stored?) {
-        _show(jsonDecode(stored) as ServiceRows);
+        _show(jsonDecode(stored) as DatabaseRows);
       }
     } catch (error) {
       debugPrint('Stored services not read: $error');
@@ -41,10 +41,8 @@ class CatalogController extends ChangeNotifier {
     }
   }
 
-  void _show(ServiceRows rows) {
-    _governorates = [
-      for (final governorate in bundled.governorates) withServices(governorate, rows),
-    ];
+  void _show(DatabaseRows rows) {
+    _governorates = [for (final governorate in bundled.governorates) withRows(governorate, rows)];
     _index = PlaceIndex(_governorates);
     notifyListeners();
   }

@@ -64,18 +64,19 @@ class Governorate {
 
   String get photo => 'assets/photos/$id.jpg';
 
-  Governorate withPlaces(List<Place> places) => Governorate(
-    id: id,
-    region: region,
-    tone: tone,
-    name: name,
-    tagline: tagline,
-    about: about,
-    bestSeason: bestSeason,
-    lat: lat,
-    lng: lng,
-    places: places,
-  );
+  Governorate copyWith({LocalText? name, double? lat, double? lng, List<Place>? places}) =>
+      Governorate(
+        id: id,
+        region: region,
+        tone: tone,
+        name: name ?? this.name,
+        tagline: tagline,
+        about: about,
+        bestSeason: bestSeason,
+        lat: lat ?? this.lat,
+        lng: lng ?? this.lng,
+        places: places ?? this.places,
+      );
 
   List<Place> placesIn(PlaceCategory category) => [
     for (final place in places)

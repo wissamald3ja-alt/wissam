@@ -4,8 +4,9 @@ import '../models/models.dart';
 import 'supabase_config.dart';
 
 /// Rows of the Supabase tables, by table name.
-typedef ServiceRows = Map<String, dynamic>;
+typedef DatabaseRows = Map<String, dynamic>;
 
+const _governorateTable = 'governorates';
 const _medicalTable = 'medical_centers';
 const _carRentalTable = 'car_rentals';
 
@@ -33,41 +34,55 @@ const _medicalTypes = {
   'medical_supplies': LocalText(ar: 'مستلزمات طبية', en: 'Medical supplies'),
 };
 
-Future<ServiceRows> fetchServices() async {
+Future<DatabaseRows> fetchRows() async {
   if (supabasePublishableKey.isEmpty) {
     throw StateError('Add the publishable key to lib/data/supabase_config.dart');
   }
   await Supabase.initialize(url: supabaseUrl, publishableKey: supabasePublishableKey);
   final client = Supabase.instance.client;
-  final (medical, carRentals) = await (
+  final (governorates, medical, carRentals) = await (
+    client.from(_governorateTable).select().order('governorate_id'),
     client.from(_medicalTable).select().order('medical_center_id'),
     client.from(_carRentalTable).select().order('car_rental_id'),
   ).wait;
-  return {_medicalTable: medical, _carRentalTable: carRentals};
+  return {_governorateTable: governorates, _medicalTable: medical, _carRentalTable: carRentals};
 }
 
-/// Replaces the bundled services of a governorate with the ones in [rows].
+/// Replaces the name, position and services of a bundled governorate with the ones in [rows].
 ///
 /// Bundled car rental offices stay where there are no rows, and bundled hospitals stay where the
 /// rows have no hospital.
-Governorate withServices(Governorate governorate, ServiceRows rows) {
+Governorate withRows(Governorate bundled, DatabaseRows rows) {
   List<Map<String, dynamic>> rowsOf(String table) => [
-    for (final row in (rows[table] as List).cast<Map<String, dynamic>>())
-      if (_governorateIds[row['governorate_id']] == governorate.id) row,
+    // A download from an older version of the app may lack a table.
+    for (final row in (rows[table] as List? ?? const []).cast<Map<String, dynamic>>())
+      if (_governorateIds[row['governorate_id']] == bundled.id) row,
   ];
+  final governorate = _governorate(bundled, rowsOf(_governorateTable).firstOrNull);
   final medical = rowsOf(_medicalTable);
   final carRentals = rowsOf(_carRentalTable);
   final hospitals = medical.where(_isHospital).toList();
-  return governorate.withPlaces([
-    for (final place in governorate.places)
-      if (!place.category.isService) place,
-    if (hospitals.isEmpty) ...governorate.placesIn(PlaceCategory.medical),
-    for (final row in [...hospitals, ...medical.where((row) => !_isHospital(row))])
-      _medicalCentre(row, governorate),
-    if (carRentals.isEmpty) ...governorate.placesIn(PlaceCategory.carRental),
-    for (final row in carRentals) _carRental(row, governorate),
-  ]);
+  return governorate.copyWith(
+    places: [
+      for (final place in governorate.places)
+        if (!place.category.isService) place,
+      if (hospitals.isEmpty) ...governorate.placesIn(PlaceCategory.medical),
+      for (final row in [...hospitals, ...medical.where((row) => !_isHospital(row))])
+        _medicalCentre(row, governorate),
+      if (carRentals.isEmpty) ...governorate.placesIn(PlaceCategory.carRental),
+      for (final row in carRentals) _carRental(row, governorate),
+    ],
+  );
 }
+
+Governorate _governorate(Governorate bundled, Map<String, dynamic>? row) => bundled.copyWith(
+  name: LocalText(
+    ar: _text(row?['name_ar']) ?? bundled.name.ar,
+    en: _text(row?['name_en']) ?? bundled.name.en,
+  ),
+  lat: (row?['center_lat'] as num?)?.toDouble(),
+  lng: (row?['center_lng'] as num?)?.toDouble(),
+);
 
 bool _isHospital(Map<String, dynamic> row) =>
     row['center_type'] == 'hospital' || (row['name_ar'] as String).contains('مستشفى');

@@ -22,7 +22,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'fake_geolocator.dart';
-import 'service_rows.dart';
+import 'database_rows.dart';
 
 const _phone = Size(390, 844);
 const _smallPhone = Size(320, 568);
@@ -353,7 +353,7 @@ void main() {
   });
 
   testWidgets('services from Supabase appear on open screens', (tester) async {
-    final catalog = CatalogController(fetch: () async => serviceRows);
+    final catalog = CatalogController(fetch: () async => databaseRows);
     await _open(tester, language: 'ar', catalog: catalog);
     final jerash = governorates.firstWhere((governorate) => governorate.id == 'jerash');
     await _push(
@@ -371,7 +371,7 @@ void main() {
   });
 
   testWidgets('services without a description or English name', (tester) async {
-    final catalog = CatalogController(fetch: () async => serviceRows);
+    final catalog = CatalogController(fetch: () async => databaseRows);
     await _open(tester, language: 'en', catalog: catalog);
     await catalog.load();
     final (pharmacy, aqaba) = catalog.findPlace('medical-center-5')!;

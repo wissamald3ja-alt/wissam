@@ -19,7 +19,7 @@ Run the tests with `flutter test`.
 
 Places are in `lib/data/governorates`, one file per governorate. After editing the `.arb` files in `lib/l10n`, run `flutter gen-l10n`.
 
-Hospitals and car rental offices come from the `medical_centers` and `car_rentals` tables in Supabase. The app keeps the last download for offline use. The services in `lib/data/governorates` show until the first download, and afterwards where a table has no car rental office or no hospital for a governorate.
+Governorate names and positions come from the `governorates` table in Supabase, and hospitals and car rental offices from `medical_centers` and `car_rentals`. The app keeps the last download for offline use. The services in `lib/data/governorates` show until the first download, and afterwards where a table has no car rental office or no hospital for a governorate.
 
 Bundled services use `Place.service`, which has phone numbers instead of a season and visit length. Where `approximate` is set, the maps button searches for the name instead of the coordinates. A category without an office in a governorate shows a map search.
 

@@ -87,6 +87,7 @@ const _spellings = {
   'kerak': 'karak',
   'qays': 'qais',
   'shawbak': 'shobak',
+  'tafilah': 'tafila',
   'theater': 'theatre',
   'um ': 'umm ',
 };

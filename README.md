@@ -27,13 +27,15 @@ A governorate shows at most five places of a category (`maxPerCategory` in `lib/
 
 Bundled services use `Place.service`, which has phone numbers instead of a season and visit length. Where `approximate` is set, the maps button searches for the name instead of the coordinates. A category without an office in a governorate shows a map search.
 
-To add a photo to a place in the database, upload it to the `place-photos` bucket in Supabase Storage as `<place_id>.jpg` and add its public link to the `place_images` table. The app shows the photo with `is_primary`, or else the first by `display_order`. Without a connection it shows the bundled photo of the place, if there is one.
+To add a photo to a place in the database, upload it to the `place-photos` bucket in Supabase Storage as `<place_id>.jpg` and add its public link to the `place_images` table. If it needs a credit, add that to `lib/data/stored_photos.dart`. The app shows the photo with `is_primary`, or else the first by `display_order`. Without a connection it shows the bundled photo of the place, if there is one.
 
 To bundle a photo with the app, save it as `assets/photos/places/<place id>.jpg`, set `hasPhoto: true` on the place and add a credit in `lib/data/photo_credits.dart`.
 
+Bundled places without a row in `places` can also have a photo in the bucket. It is named `<place id>.jpg` and listed in `lib/data/stored_photos.dart`.
+
 ## Credits
 
-- Bundled photos from Wikimedia Commons, listed in `lib/data/photo_credits.dart`
+- Photos from Wikimedia Commons, listed in `lib/data/photo_credits.dart` and `lib/data/stored_photos.dart`
 - Governorate borders by [Golbez](https://commons.wikimedia.org/wiki/File:Jordan_governorates_blank.png), from [geoBoundaries](https://www.geoboundaries.org), CC BY 2.5
 - Locations of hospitals and car rental offices from [OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL 1.0. Phone numbers of car rental offices from the [Land Transport Regulatory Commission](https://ltrc.gov.jo)
 - Readex Pro font, SIL Open Font License 1.1

@@ -1,10 +1,16 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../data/photo_credits.dart';
+import '../data/stored_photos.dart';
 import '../l10n/formats.dart';
 import '../links.dart';
 import '../models/models.dart';
 import 'layout.dart';
+
+/// Some photos are both bundled and stored, or stand for two places.
+final _credits = {
+  for (final credit in [...photoCredits, ...storedPhotoCredits]) credit.source: credit,
+}.values.toList();
 
 class CreditsSheet extends StatelessWidget {
   const CreditsSheet({super.key});
@@ -19,7 +25,7 @@ class CreditsSheet extends StatelessWidget {
       builder: (context, controller) => ListView.builder(
         controller: controller,
         padding: EdgeInsets.only(bottom: 24 + MediaQuery.viewPaddingOf(context).bottom),
-        itemCount: photoCredits.length + 3,
+        itemCount: _credits.length + 3,
         itemBuilder: (context, index) => switch (index) {
           0 => Padding(
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
@@ -50,7 +56,7 @@ class CreditsSheet extends StatelessWidget {
               source: 'https://www.openstreetmap.org/copyright',
             ),
           ),
-          _ => _CreditTile(photoCredits[index - 3]),
+          _ => _CreditTile(_credits[index - 3]),
         },
       ),
     );

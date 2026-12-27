@@ -148,6 +148,27 @@ class Place {
     this.photoUrl,
   });
 
+  Place withPhotoUrl(String url) => Place.loaded(
+    id: id,
+    category: category,
+    name: name,
+    summary: summary,
+    about: about,
+    tip: tip,
+    season: season,
+    minHours: minHours,
+    maxHours: maxHours,
+    address: address,
+    hours: hours,
+    phones: phones,
+    lat: lat,
+    lng: lng,
+    approximate: approximate,
+    findByName: findByName,
+    hasPhoto: hasPhoto,
+    photoUrl: url,
+  );
+
   final String id;
   final PlaceCategory category;
   final LocalText name;
@@ -184,7 +205,7 @@ class Place {
   /// Whether a photo is bundled.
   final bool hasPhoto;
 
-  /// From the database. The bundled [photo] stands in for it when it does not load.
+  /// In Supabase Storage. The bundled [photo] stands in for it when it does not load.
   final String? photoUrl;
 
   String? get photo => hasPhoto ? 'assets/photos/places/$id.jpg' : null;
@@ -210,6 +231,8 @@ class PhotoCredit {
   /// 'CC BY-SA 3.0 de' is at /licenses/by-sa/3.0/de/.
   String get licenseUrl {
     if (license.startsWith('ODbL')) return 'https://opendatacommons.org/licenses/odbl/1-0/';
+    if (license == 'CC0') return 'https://creativecommons.org/publicdomain/zero/1.0/';
+    if (license == 'Public domain') return 'https://creativecommons.org/publicdomain/mark/1.0/';
     final path = license.toLowerCase().replaceFirst('cc ', '').replaceAll(' ', '/');
     return 'https://creativecommons.org/licenses/$path/';
   }

@@ -3,6 +3,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../models/models.dart';
 import 'governorates.dart';
 import 'place_ids.dart';
+import 'stored_photos.dart';
 import 'supabase_config.dart';
 
 /// Rows of the Supabase tables, by table name.
@@ -131,7 +132,7 @@ List<Place> _sights(
       if (rowsById[place.id] case final row?)
         _sight(row, governorate)
       else if (!hasRows || !placeIds.containsValue(place.id))
-        place,
+        if (storedPhotoUrl(place.id) case final url?) place.withPhotoUrl(url) else place,
     for (final MapEntry(key: id, value: row) in rowsById.entries)
       if (!bundledIds.contains(id)) _sight(row, governorate),
   ];

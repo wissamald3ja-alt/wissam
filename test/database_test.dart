@@ -5,6 +5,7 @@ import 'package:masar_jordan/data/catalog_controller.dart';
 import 'package:masar_jordan/data/database.dart';
 import 'package:masar_jordan/data/governorates.dart';
 import 'package:masar_jordan/data/place_ids.dart';
+import 'package:masar_jordan/data/stored_photos.dart';
 import 'package:masar_jordan/models/models.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -85,9 +86,9 @@ void main() {
 
   test('other places are untouched', () {
     for (final governorate in governorates) {
-      List<Place> sights(Governorate governorate) => [
+      List<(String, String)> sights(Governorate governorate) => [
         for (final place in governorate.places)
-          if (!place.category.isService) place,
+          if (!place.category.isService) (place.id, place.about.ar),
       ];
       expect(sights(loaded(governorate.id)), sights(governorate), reason: governorate.id);
     }
@@ -133,6 +134,16 @@ void main() {
       expect(castle.photoUrl, 'https://example.com/16.jpg');
       // Downloads from older versions of the app have no photos.
       expect(sights('karak').singleWhere((place) => place.id == 'mujib-dam').photoUrl, isNull);
+    });
+
+    test('bundled places without a row bring a stored photo', () {
+      final monastery = sights('maan').singleWhere((place) => place.id == 'petra-ad-deir');
+      expect(monastery.photoUrl, endsWith('/place-photos/petra-ad-deir.jpg'));
+      expect(monastery.showsPhoto, isTrue);
+      expect(monastery.season, isNotNull);
+      expect(storedPhotoCreditFor(monastery.photoUrl)!.license, 'CC BY-SA 4.0');
+      final kitchen = sights('maan').singleWhere((place) => place.id == 'petra-kitchen');
+      expect(kitchen.photoUrl, isNull);
     });
 
     test('the primary photo comes first, then the display order', () {

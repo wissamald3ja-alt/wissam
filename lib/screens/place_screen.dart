@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../data/photo_credits.dart';
+import '../data/stored_photos.dart';
 import '../l10n/formats.dart';
 import '../links.dart';
 import '../models/models.dart';
@@ -33,8 +34,9 @@ class PlaceScreen extends StatelessWidget {
     void toggleSaved() => settings.toggleSaved(place.id);
     final name = place.name.of(context);
     final governorateName = governorate.name.of(context);
-    // The credits are for the bundled photos.
-    final credit = place.photoUrl == null ? photoCreditFor(place.photo) : null;
+    final credit = place.photoUrl == null
+        ? photoCreditFor(place.photo)
+        : storedPhotoCreditFor(place.photoUrl);
     final about = place.about.of(context);
     final address = place.address;
     final hours = place.hours;

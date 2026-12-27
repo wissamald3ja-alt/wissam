@@ -5,6 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:masar_jordan/app.dart';
 import 'package:masar_jordan/data/governorates.dart';
 import 'package:masar_jordan/data/photo_credits.dart';
+import 'package:masar_jordan/data/place_ids.dart';
+import 'package:masar_jordan/data/stored_photos.dart';
 import 'package:masar_jordan/models/models.dart';
 import 'package:masar_jordan/widgets/jordan_map.dart';
 
@@ -137,14 +139,37 @@ void main() {
     expect(photoCredits, hasLength(assets.length));
   });
 
+  test('stored photos belong to a place and have a credit', () {
+    final ids = {for (final (place, _) in places) place.id};
+    for (final credit in storedPhotoCredits) {
+      final name = credit.asset.split('/').last.replaceFirst('.jpg', '');
+      // Places with a row have a number.
+      if (int.tryParse(name) == null) {
+        expect(ids, contains(name));
+        expect(placeIds.values, isNot(contains(name)));
+      }
+      expect(credit.title, isNotEmpty, reason: name);
+      expect(credit.author, isNotEmpty, reason: name);
+      expect(Uri.parse(credit.source).host, 'commons.wikimedia.org', reason: name);
+    }
+    expect({
+      for (final credit in storedPhotoCredits) credit.asset,
+    }, hasLength(storedPhotoCredits.length));
+  });
+
   test('font licence is bundled', () async {
     expect(await rootBundle.loadString('assets/fonts/OFL.txt'), contains('SIL Open Font License'));
   });
 
   test('credits link to the licence', () {
-    final urls = {for (final credit in photoCredits) credit.license: credit.licenseUrl};
+    final urls = {
+      for (final credit in [...photoCredits, ...storedPhotoCredits])
+        credit.license: credit.licenseUrl,
+    };
     expect(urls['CC BY-SA 3.0'], 'https://creativecommons.org/licenses/by-sa/3.0/');
     expect(urls['CC BY 3.0 de'], 'https://creativecommons.org/licenses/by/3.0/de/');
+    expect(urls['CC0'], 'https://creativecommons.org/publicdomain/zero/1.0/');
+    expect(urls['Public domain'], 'https://creativecommons.org/publicdomain/mark/1.0/');
   });
 
   test('appVersion matches pubspec.yaml', () {

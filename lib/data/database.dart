@@ -14,6 +14,9 @@ const _medicalTable = 'medical_centers';
 const _carRentalTable = 'car_rentals';
 const _photoTable = 'place_images';
 
+/// The most places of one category in a governorate.
+const maxPerCategory = 5;
+
 /// App ids of the governorates, by governorate_id.
 const _governorateIds = {
   1: 'amman',
@@ -85,6 +88,9 @@ Future<DatabaseRows> fetchRows() async {
 ///
 /// Bundled sights stay if they are not in [placeIds]. Bundled car rental offices stay where there
 /// are no rows, and bundled hospitals stay where the rows have no hospital.
+///
+/// A category has at most [maxPerCategory] places. Rows go before bundled sights, and hospitals
+/// before other medical centres.
 Governorate withRows(Governorate bundled, DatabaseRows rows) {
   List<Map<String, dynamic>> rowsOf(String table) => [
     // A download from an older version of the app may lack a table.
@@ -98,11 +104,15 @@ Governorate withRows(Governorate bundled, DatabaseRows rows) {
   return governorate.copyWith(
     places: [
       ..._sights(governorate, rowsOf(_placeTable), hasRows: rows[_placeTable]?.isNotEmpty ?? false),
-      if (hospitals.isEmpty) ...governorate.placesIn(PlaceCategory.medical),
-      for (final row in [...hospitals, ...medical.where((row) => !_isHospital(row))])
-        _medicalCentre(row, governorate),
-      if (carRentals.isEmpty) ...governorate.placesIn(PlaceCategory.carRental),
-      for (final row in carRentals) _carRental(row, governorate),
+      ...[
+        if (hospitals.isEmpty) ...governorate.placesIn(PlaceCategory.medical),
+        for (final row in [...hospitals, ...medical.where((row) => !_isHospital(row))])
+          _medicalCentre(row, governorate),
+      ].take(maxPerCategory),
+      ...[
+        if (carRentals.isEmpty) ...governorate.placesIn(PlaceCategory.carRental),
+        for (final row in carRentals) _carRental(row, governorate),
+      ].take(maxPerCategory),
     ],
   );
 }
@@ -116,7 +126,7 @@ List<Place> _sights(
   final rowsById = {for (final row in rows) _sightId(row): row};
   final bundled = governorate.places.where((place) => !place.category.isService);
   final bundledIds = {for (final place in bundled) place.id};
-  return [
+  final sights = [
     for (final place in bundled)
       if (rowsById[place.id] case final row?)
         _sight(row, governorate)
@@ -125,6 +135,17 @@ List<Place> _sights(
     for (final MapEntry(key: id, value: row) in rowsById.entries)
       if (!bundledIds.contains(id)) _sight(row, governorate),
   ];
+  final shown = <Place>{};
+  for (final category in PlaceCategory.values) {
+    final all = sights.where((place) => place.category == category);
+    shown.addAll(
+      [
+        ...all.where((place) => rowsById.containsKey(place.id)),
+        ...all.where((place) => !rowsById.containsKey(place.id)),
+      ].take(maxPerCategory),
+    );
+  }
+  return sights.where(shown.contains).toList();
 }
 
 String _sightId(Map<String, dynamic> row) =>

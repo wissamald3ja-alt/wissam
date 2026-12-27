@@ -59,6 +59,21 @@ void main() {
     expect(idsIn('amman', PlaceCategory.carRental), ['car-rental-1']);
   });
 
+  test('hospitals stay when there are more than five medical centres', () {
+    final irbid = withRows(governorates.firstWhere((governorate) => governorate.id == 'irbid'), {
+      'medical_centers': [
+        for (var id = 1; id <= 5; id++)
+          {'medical_center_id': id, 'governorate_id': 2, 'name_ar': 'صيدلية'},
+      ],
+    });
+    final hospitals = governorates
+        .firstWhere((governorate) => governorate.id == 'irbid')
+        .placesIn(PlaceCategory.medical);
+    final shown = irbid.placesIn(PlaceCategory.medical);
+    expect(shown, hasLength(maxPerCategory));
+    expect(shown.take(hospitals.length), hospitals);
+  });
+
   test('bundled services stay where nothing replaces them', () {
     expect(idsIn('madaba', PlaceCategory.carRental), ['dead-sea-car-rental-madaba']);
     expect(idsIn('aqaba', PlaceCategory.medical), [
@@ -132,6 +147,31 @@ void main() {
       const primary = {'image_url': 'primary', 'is_primary': true, 'display_order': 3};
       expect(photoOf([second, first]), 'first');
       expect(photoOf([second, first, primary]), 'primary');
+    });
+
+    test('a category has at most five places, those with a row first', () {
+      List<String> dams(int rows) => [
+        for (final place in withRows(
+          governorates.firstWhere((governorate) => governorate.id == 'balqa'),
+          {
+            'places': [
+              for (var id = 1001; id <= 1000 + rows; id++)
+                {'place_id': id, 'governorate_id': 4, 'category_id': 13, 'name_ar': 'سد'},
+            ],
+          },
+        ).placesIn(PlaceCategory.dams))
+          place.id,
+      ];
+      final bundled = [
+        for (final place
+            in governorates
+                .firstWhere((governorate) => governorate.id == 'balqa')
+                .placesIn(PlaceCategory.dams))
+          place.id,
+      ];
+      expect(bundled, hasLength(3));
+      expect(dams(4), [bundled.first, for (var id = 1001; id <= 1004; id++) 'place-$id']);
+      expect(dams(6), [for (var id = 1001; id <= 1005; id++) 'place-$id']);
     });
 
     test('rows move places to another governorate', () {

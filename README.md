@@ -23,6 +23,8 @@ Governorate names and positions, places, hospitals and car rental offices come f
 
 `lib/data/place_ids.dart` lists the rows of `places` that the app already had. These keep their photo, tip, coordinates and English texts from `lib/data/governorates`, and disappear if their row is deleted or has `is_active` off. Bundled places that are not in the list always show. Bundled services show where a table has no car rental office or no hospital for a governorate.
 
+A governorate shows at most five places of a category (`maxPerCategory` in `lib/data/database.dart`). Places from the database come first, and bundled ones fill what is left. Among medical centres, hospitals come first. To hide a place, set `is_active` to `false`.
+
 Bundled services use `Place.service`, which has phone numbers instead of a season and visit length. Where `approximate` is set, the maps button searches for the name instead of the coordinates. A category without an office in a governorate shows a map search.
 
 To add a photo to a place in the database, upload it to the `place-photos` bucket in Supabase Storage as `<place_id>.jpg` and add its public link to the `place_images` table. The app shows the photo with `is_primary`, or else the first by `display_order`. Without a connection it shows the bundled photo of the place, if there is one.
